@@ -131,6 +131,23 @@ class IntegrateTests(GitHubJourney):
         files = self.w.remote_git("diff", "--name-only", self.record(g, "base")["output"]["base_commit"], head)
         self.assertNotIn(".zzzops/reviews", files)
 
+    def test_rebuild_preserves_base_reviews_and_excludes_goal_reviews(self):
+        reviews = ".zzzops/reviews"
+        base = self.w.push_dev({f"{reviews}/15/design.md": "# Earlier review\n"})
+        g = self.goal()
+        work = self.deliver(g)
+        self.assertIn(f"{reviews}/{g}/design.md", work.git("ls-tree", "-r", "--name-only", "HEAD", reviews))
+
+        self.op(g, "integrate")
+        head = self.pr_head(g)
+        commits = self.w.remote_git("rev-list", "--first-parent", f"{base}..{head}").splitlines()
+        self.assertEqual(2, len(commits))
+        for commit in commits:
+            self.assertEqual("", self.w.remote_git("diff", "--name-only", base, commit, "--", reviews))
+        self.gh.set_checks(head, ci=["pass"])
+        self.assertTrue(self.op(g, "integrate")["ran"]["ok"])
+        self.assertEqual(head, self.pr_head(g))
+
     def test_conflicting_pr_into_dev_is_a_base_finding(self):
         g = self.goal()
         self.deliver(g, code={"src/app.py": "def app():\n    return 9\n"})
