@@ -4,7 +4,7 @@ from __future__ import annotations
 from collections import Counter
 import re
 
-from engine.identity import conventional
+from engine.identity import REVIEW, REVIEW_PATH, conventional
 
 
 def rebuild(ctx, ident, base, work, code_tree):
@@ -26,7 +26,12 @@ def rebuild(ctx, ident, base, work, code_tree):
                    or breaking_notes(git.out("show", "-s", "--format=%B", c)) for c in code)
     title = f"{ctx.doc['title']} (G{ctx.goal})"
     parts = []
+    base_reviews = ident.path_entry(base, REVIEW_PATH)
+
     def part(tree, commits, prefix):
+        # Code trees omit reviews. Carry the base's review subtree into each PR commit.
+        if base_reviews is not None:
+            tree = ident.set_entry(tree, REVIEW, base_reviews)
         subjects = [ident.subject(c) for c in commits]
         body = "\n".join(subjects[:30])
         if len(subjects) > 30:
