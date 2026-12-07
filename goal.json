@@ -10,7 +10,7 @@
   "priority": "P2",
   "records": {
     "adversary_design": {
-      "attempt": 1,
+      "attempt": 2,
       "correction_runs": 1,
       "findings": [
         {
@@ -20,7 +20,7 @@
           "note": null,
           "response": null,
           "rounds": 1,
-          "status": "open",
+          "status": "resolved",
           "target": "design",
           "target_attempt": 1,
           "target_fp": "v1:sha256:dc508038b8b3b935b03eb479534bcdeb47d4892c5a9a66010acec0de886af96e",
@@ -28,33 +28,33 @@
           "upheld": false
         }
       ],
-      "finished_at": "2026-12-07T16:37:53Z",
+      "finished_at": "2026-12-07T16:42:28Z",
       "fp_parts": {
         "def": "v1:sha256:dc145bce044fd2a77d598b0ad3c7716d0f6be4e7acaf468319ff291c84903a4d",
         "inputs": {
-          "doc": "v1:blob:8a18261e2cf8cafb7dd33d9bb110a43b547f8ae5",
+          "doc": "v1:blob:a31589fae6ecdb8da14b919831afa5c8e72b991d",
           "spec": "v1:sha256:9731219751630b0db8fb940bfb29039e5ffd2d8e4cf1b4ef14dea62ccf29f962"
         },
         "policy": {},
-        "subject": "v1:sha256:dc508038b8b3b935b03eb479534bcdeb47d4892c5a9a66010acec0de886af96e"
+        "subject": "v1:sha256:e5bcac77803b810c7d16b24ee6c06709648e56ec0db44dc3dd29adfe4064d54b"
       },
-      "holder": "codex:poker-duel-20261207/zzzops1053-adversary-1",
-      "input_fp": "v1:sha256:162b97cf84755337fdbb6d6da6679ef333057429401cc840ccc4341d3da04c76",
+      "holder": "codex:poker-duel-20261207/zzzops1053-adversary-2",
+      "input_fp": "v1:sha256:19aae66b270d15ba0aa444a0162a69c5ff531a5bf1a9aa23d8cce7d29af0d150",
       "ok": true,
       "output": {
-        "decision": "changes_requested",
+        "decision": "approved",
         "report": {
-          "blob": "aeef2aef9a9a8a879fd49387e1f79aaf58ab6fa6",
-          "commit": "59262f44d8fef09acd13b29a9fb48141cafb542a",
+          "blob": "2c0d54b8da2df9de0b82047a569747b6789f10b2",
+          "commit": "286673e56c95d6ee5bd41fa2837b930ff9ea8e00",
           "path": ".zzzops/reviews/1053/adversary_design.md"
         },
-        "summary": "Verify authenticated intervening parent gitlinks/mappings for owned children; endpoint-only verification misses mutation followed by pointer restoration."
+        "summary": "Approved: complete authenticated parent-state and consecutive child-pin verification closes the restoration loophole while discovery remains limited to the current producer attempt."
       },
-      "reason": "new",
+      "reason": "stale",
       "reviewed": {
         "doc": {
-          "blob": "8a18261e2cf8cafb7dd33d9bb110a43b547f8ae5",
-          "commit": "fc58880e0a02e31821e72bc65dcbf0184d4d3feb"
+          "blob": "a31589fae6ecdb8da14b919831afa5c8e72b991d",
+          "commit": "824730df18000a3ded27f0b2a2e48537358fdd97"
         }
       },
       "status": "done"
