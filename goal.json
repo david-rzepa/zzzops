@@ -60,10 +60,10 @@
       "status": "done"
     },
     "design": {
-      "attempt": 1,
+      "attempt": 2,
       "correction_runs": 0,
       "findings": [],
-      "finished_at": "2026-12-07T16:33:55Z",
+      "finished_at": "2026-12-07T16:40:29Z",
       "fp_parts": {
         "def": "v1:sha256:3d9c6b12fd9064db5f5238ec1754c5c063841a4fe91b1288d78f2113fa7eb216",
         "inputs": {
@@ -72,18 +72,22 @@
         },
         "policy": {}
       },
-      "holder": "codex:poker-duel-20261207/zzzops1053-design-1",
+      "holder": "codex:poker-duel-20261207/zzzops1053-design-2",
       "input_fp": "v1:sha256:7839709b6f3005c31393aeadf63431efead4112d7f1dd08a9845b606be549542",
       "ok": true,
       "output": {
         "doc": {
-          "blob": "8a18261e2cf8cafb7dd33d9bb110a43b547f8ae5",
-          "commit": "fc58880e0a02e31821e72bc65dcbf0184d4d3feb",
+          "blob": "a31589fae6ecdb8da14b919831afa5c8e72b991d",
+          "commit": "824730df18000a3ded27f0b2a2e48537358fdd97",
           "path": ".zzzops/reviews/1053/design.md"
         },
-        "summary": "Separate child-test ownership from producer candidate discovery: verify and retain prior parent/child test scope, then capture only child changes after the current lease's work boundary. A real-Git CLI reproduction confirms that the old reused parent_start scans intervening package implementation and rejects the parent-only retry; the design preserves strict mapping/history checks and requires proof against whole-gitlink ownership loss. No policy, schema, installed-cache, or consumer-state changes are proposed; focused regressions and an explicit fixed-source CLI pilot gate Poker Duel continuation."
+        "responses": {
+          "adversary_design:1:1": "fixed: require an authenticated complete parent-state pass before boundary advancement, including every mapping, pinned target and consecutive child-pin transition. Explicitly cover blocked implementation that mutates an owned helper then restores the accepted parent pin, plus mapping restoration; endpoint verification cannot authorize the reset.",
+          "review_design:1:1": "fixed: establish the prior captured parent position from existing checkpoint, pending-segment or conservative history evidence; verify all states through lease.work, including owned entries and pin-to-pin ancestry. Added clean sibling/unpinned mutation and transient mapping regression cases; gap verification never contributes candidate paths."
+        },
+        "summary": "Separate retained test ownership from current-attempt discovery, with an authenticated verification pass over every intervening parent state and child-pin transition before advancing the boundary. This preserves existing mapping, mutation/restore, rewind, sibling-history and whole-gitlink defenses while excluding implementation paths from new test candidates. The revised design adds blocked-implementation pointer restoration, clean sibling pin and transient mapping restoration regressions; it requires no policy, format or installed-cache changes."
       },
-      "reason": "new",
+      "reason": "reopened",
       "status": "done"
     },
     "filter_design": {
