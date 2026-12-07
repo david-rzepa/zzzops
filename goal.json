@@ -86,6 +86,41 @@
       "reason": "new",
       "status": "done"
     },
+    "filter_design": {
+      "attempt": 2,
+      "correction_runs": 0,
+      "findings": [],
+      "finished_at": "2026-12-07T16:39:38Z",
+      "fp_parts": {
+        "candidates": [
+          [
+            "adversary_design:1:1",
+            true
+          ],
+          [
+            "review_design:1:1",
+            true
+          ]
+        ],
+        "def": "v1:sha256:c83a5e0ec02bc9504ff118f774138ad5517f6b3a5885d1c28444982e78d23a9f",
+        "inputs": {
+          "adversary": "v1:sha256:353347c840309344866f6f8c39b08709a9d6d1af0f2ac02516ec9557569132b3",
+          "doc": "v1:blob:8a18261e2cf8cafb7dd33d9bb110a43b547f8ae5",
+          "review": "v1:sha256:513d547958c8ead2b5a4cbcbf34ca257019887105ec660dc92e4dad02a9a982d",
+          "spec": "v1:sha256:9731219751630b0db8fb940bfb29039e5ffd2d8e4cf1b4ef14dea62ccf29f962"
+        },
+        "policy": {}
+      },
+      "holder": "codex:poker-duel-20261207/zzzops1053-filter-design-1",
+      "input_fp": "v1:sha256:b4196ae42e2bf37dfb3304e2e0302c6c28c7b2205bac924a54ab1ccef527dc1c",
+      "ok": true,
+      "output": {
+        "summary": "Both independent reviews identified material versions of the same history gap, so the design reopens. Endpoint verification cannot detect an intervening owned-child mutation, unsupported pin transition, or mapping change hidden by a later restoration; the design must verify the prior owned parent states and transitions separately from current-attempt candidate discovery. There are no non-material notes.",
+        "verdicts": {}
+      },
+      "reason": "new",
+      "status": "done"
+    },
     "review_design": {
       "attempt": 1,
       "correction_runs": 1,
