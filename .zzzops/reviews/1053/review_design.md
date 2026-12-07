@@ -1,29 +1,23 @@
-# G1053 independent design review
+# G1053 incremental independent design review
 
-Changes requested: the ownership/candidate separation is sound, but the proposed preflight checks only the final parent pin and would discard an existing history safeguard for an owned child.
+Approved. The revised design closes the parent-history gap and resolves `review_design:1:1`. No new findings.
 
-Reviewed design blob `8a18261e2cf8cafb7dd33d9bb110a43b547f8ae5`, spec blob `99d1735fdea7e64988175954ab37c793f1d15f3f`, and the actual integration source at `d6dc3cabda1b289023c56798c22c9f3226a4f1af`. I read no other reviews. The relevant connected code is `engine/child_scope.py` plus `done_record`, `blocked_record`, `frozen_paths`, and the real-Git `SubmoduleTestPreservation` fixture.
+Read the card's `previous.changed` diff first: design blob `8a18261e2cf8cafb7dd33d9bb110a43b547f8ae5` to current blob `a31589fae6ecdb8da14b919831afa5c8e72b991d`. The integration source remains `d6dc3cabda1b289023c56798c22c9f3226a4f1af`. I read no other review artifact. This is a review of the revised design; implementation correctness still belongs to later code and test review.
 
-## Material finding — truth: verify parent history in the implementation gap
+The revision explicitly rejects endpoint-only verification and requires an authenticated historical parent interval ending at the current lease. Its checkpoint/pending-segment anchors must match saved child pins and mappings; an older child-only blocked record may use only a conservative earliest exact-vector history proof, with ambiguity or unavailable evidence refused. It cannot choose a convenient later matching snapshot to skip earlier states.
 
-Step 1 says calling existing strict verification against `lease.work` verifies the intervening interval and rejects a transient old-test mutation followed by restoration. The actual `verify()` checks the mapping and gitlink only in its supplied parent commit, then traverses child history reachable from that one target. It does not inspect earlier parent commits or child commits which were pinned there and later unpinned.
+Each parent state must now preserve the owned entries, including null/absent entries, and the exact recorded whole mapping and identity. Each encountered child target must be checked against saved accepted evidence, and each consecutive pin transition must be supported descendant history. Therefore both A→bad-B→A and A→bad-B→clean-sibling-C fail even though final-pin verification would pass; mapping substitution followed by restoration also fails. This directly closes the reproduced issue and the related restore variant without adding historical runtime paths to current producer candidates.
 
-A concrete counterexample uses an owned child test at accepted child A. During the gap, parent P1 pins child B (a descendant of A that changes the owned helper). Parent P2 then pins child C (a different descendant of A with only legitimate runtime changes); B is not an ancestor of C. At the retry's `lease.work = P2`, existing `verify()` passes because B is not reachable from C. Resetting candidate discovery to P2 also removes the old capture traversal that currently rejects B→C as non-descendant history. An intermediate mapping edit followed by restoration has the same parent-history visibility problem.
+The original current-attempt boundary, frozen parent union, whole-gitlink protection, child key union, and blocked-parent capability guard remain unchanged. Complete gap verification precedes candidate collection and publication; it does not update saved entries to match implementation.
 
-I reproduced this against the unchanged integration source, real Git objects, the existing fixture, and actual `child_scope.verify`/`capture` functions. Commands and results are retained at `/tmp/zzzops-g1053-review-design/verify_gap.py` and `/tmp/zzzops-g1053-review-design/verify-gap-result.json`. Result: verification of P1 refuses for the owned helper; verification of P2 succeeds; existing capture refuses `submodule test history is not a descendant`. No engine or consumer code was edited.
+## Incremental lens passes
 
-Require a bounded verification pass over every relevant parent state/transition in the historical ownership interval before advancing its discovery boundary. Validate recorded mapping/identity, availability, pinned child history and unchanged owned entries there, without adding the interval's runtime paths to candidates. Establish the prior accepted parent position from verifiable existing record/history evidence; fail closed if it cannot be established. Add a real-Git negative regression for the P1/P2 journey and a restored intermediate mapping edit. This does not require a format, capability or policy change.
+- Intent: the changes restore the spec's existing history/mapping protection while retaining the narrowly scoped Poker Duel fix and its exact frozen-path outcome.
+- Simplicity: the required extra pass has a demonstrated failure to prevent; reuse of existing low-level verification avoids a schema or policy mechanism.
+- Truth: the revised text accurately distinguishes final-pin reachability from complete parent-state verification. The prior counterexample is explicitly included in the required negative cases.
+- Adversary: unpinned mutation, rewind, sibling switch and restored mapping are covered; authenticated anchors cannot discard their earlier states.
+- Concurrency: existing lease/workspace/CAS publication gates remain; no new mutable source of truth is introduced.
+- Rollout: no persistent record or CLI contract change; unsupported old evidence fails closed. The source pilot, installed cache boundary and normal release gates remain as reviewed.
+- Experience: diagnostics and conservative refusal keep unsupported history visible. Added real-Git cases are concrete and directly test the revised guarantee.
 
-Impact: a retry could accept history that the current engine rejects, and refreeze a snapshot after an owned child test mutation or mapping substitution hidden by a later parent pin. This contradicts the spec's fail-closed child history/mapping requirements and the design's explicit transient-mutation promise.
-
-## Lens passes
-
-- Intent: the design addresses the precise Poker Duel boundary regression, preserves the five-path parent union and prior child keys including absent entries, leaves the blocked parent capability guard intact, and keeps the approved scope. No new owner choice is introduced.
-- Simplicity: using the lease as discovery boundary and existing ownership evidence avoids new state/schema. Both producer call sites need the same logic. The additional verification in the finding is necessary to retain existing checks, rather than a new feature.
-- Truth: the material finding above is the one unsupported claim found. The reproduced mapping failure and the `frozen - children` whole-gitlink risk agree with current source.
-- Adversary: checked raw parent gitlinks, absent child entries, origin/mapping substitution, unavailable objects, and attempts to hide intermediate state. The same parent-history omission is covered by the truth finding; no duplicate finding.
-- Concurrency: retaining existing lease/CAS/workspace/publication order is sufficient for this bounded capture change. Failed provenance checks must precede publication; the design states this explicitly.
-- Rollout: no record shape or public option changes. The source-CLI pilot records a full revision and keeps the installed cache and release gates intact. Older engine overcapture remains a known behavior, not a data compatibility break.
-- Experience: existing diagnostics and local real-Git regression first are appropriate. The source pilot and unchanged consumer checkpoint make the outcome reviewable. No optional process requests.
-
-No additional material findings or preference notes.
+No code, test assets, consumer state or installed files were edited for this re-review.
