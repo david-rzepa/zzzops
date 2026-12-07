@@ -324,6 +324,133 @@
       },
       "status": "done"
     },
+    "run_tests": {
+      "attempt": 1,
+      "correction_runs": 0,
+      "findings": [
+        {
+          "carrier_fp": "v1:sha256:05c8b3a34a4a5754d7191740aa6bd4d752677c15e8f7e5b8270439981ce33b0c",
+          "id": "run_tests:failed",
+          "note": null,
+          "repeats": 1,
+          "response": null,
+          "rounds": 1,
+          "status": "open",
+          "target": "implement",
+          "target_attempt": 1,
+          "target_fp": "v1:sha256:6e5e9c7f49e1c8e09eb3d87e063871f1b8c28d27dd918d95cabe9cb562ca0ac1",
+          "text": "`python3 .github/scripts/run_product_validation.py --platform linux --local` exited 1:\n003, 401.53016286, 408.7219227830001, 427.9331419989994, 475.79407585699937, 454.10269758899994, 421.61623311099993, 418.4824017870005, 413.94129622699984, 371.5456907150001, 357.4754402990002, 374.71917669399954, 426.5933868279999, 317.7482551059993, 438.7792061730006], \"failures\": 1, \"errors\": 0, \"failure_ids\": [\"test_engine_lifecycle.LeaseTests.test_two_claims_in_the_same_second_have_one_winner\"], \"error_ids\": [], \"error\": \"Command '['/usr/bin/python3', 'local-tests']' returned non-zero exit status 1.\"}\n",
+          "upheld": false
+        }
+      ],
+      "finished_at": "2026-12-07T17:28:48Z",
+      "fp_parts": {
+        "def": "v1:sha256:def927cb81b82bf3b076ecd841fe451396715db71445477cd2a999786666b4ca",
+        "inputs": {
+          "code": "v1:sha256:153a2bbba3045ba32ed76764475c587f97633fab4b4a7828526820644dedd63a",
+          "commands": "v1:sha256:3c21ef86d660aca1ff26caf7a6afdbb4dd59482961a4fab1e4ffee98714722ff"
+        },
+        "policy": {
+          "verification": {
+            "ci_timeout_minutes": 120,
+            "commands": [
+              "python3 .github/scripts/run_product_validation.py --platform linux --local"
+            ],
+            "required_ci": [
+              "dev-required-tests"
+            ],
+            "timeout_minutes": 60
+          },
+          "verification.commands": [
+            "python3 .github/scripts/run_product_validation.py --platform linux --local"
+          ]
+        }
+      },
+      "holder": "codex:poker-duel-20261207/zzzops1053-canonical",
+      "input_fp": "v1:sha256:05c8b3a34a4a5754d7191740aa6bd4d752677c15e8f7e5b8270439981ce33b0c",
+      "ok": false,
+      "output": {
+        "result": {
+          "details": [
+            {
+              "cmd": "python3 -B -m unittest discover -s .agents -p test_engine_scaffold_routes.py -k refreeze -v",
+              "exit": 0,
+              "milliseconds": 33822,
+              "seconds": 33,
+              "source": "goal",
+              "tail": "letions_and_rename_entries (test_engine_scaffold_routes.SubmoduleTestPreservation.test_refreeze_retains_accepted_child_deletions_and_rename_entries) ... ok\n\n----------------------------------------------------------------------\nRan 11 tests in 33.735s\n\nOK\n"
+            },
+            {
+              "cmd": "PYTHONPATH=.agents python3 -B -m unittest -v test_engine_scaffold_capability test_engine_scaffold_routes.SubmoduleTestPreservation.test_implementation_pointer_advances_with_accepted_child_tests_unchanged test_engine_scaffold_routes.SubmoduleTestPreservation.test_implementation_cannot_change_only_child_helper test_engine_scaffold_routes.SubmoduleTestPreservation.test_implementation_cannot_delete_accepted_child_test test_engine_scaffold_routes.SubmoduleTestPreservation.test_implementation_cannot_rename_accepted_child_helper test_engine_scaffold_routes.SubmoduleTestPreservation.test_implementation_cannot_delete_accepted_child_helper test_engine_scaffold_routes.SubmoduleTestPreservation.test_implementation_cannot_change_a_newly_accepted_config test_engine_scaffold_routes.SubmoduleTestPreservation.test_earlier_child_test_stays_protected_after_noop_test_retry test_engine_scaffold_routes.SubmoduleTestPreservation.test_missing_child_object_database_fails_closed_with_provenance_diagnostic test_engine_scaffold_routes.SubmoduleTestPreservation.test_blocked_retry_preserves_child_path_even_after_it_is_restored_absent test_engine_scaffold_routes.SubmoduleTestPreservation.test_child_pointer_rewrite_to_an_ancestor_fails_closed test_engine_scaffold_routes.SubmoduleTestPreservation.test_mismatched_child_repository_mapping_fails_closed test_engine_scaffold_routes.SubmoduleTestPreservation.test_base_sync_preserves_child_tests_and_allows_implementation_advance test_engine_scaffold_routes.SubmoduleTestPreservation.test_final_integration_tree_contains_verified_child_implementation_pointer test_engine_scaffold_routes.SubmoduleTestPreservation.test_accepted_deletion_stays_absent_after_valid_child_implementation test_engine_scaffold_routes.SubmoduleTestPreservation.test_accepted_rename_old_path_stays_absent_after_valid_child_implementation test_engine_scaffold_routes.SubmoduleTestPreservation.test_accepted_rename_new_path_stays_unchanged_after_valid_child_implementation test_engine_scaffold_routes.SubmoduleTestPreservation.test_non_descendant_identical_child_tree_is_not_accepted_as_implementation",
+              "exit": 0,
+              "milliseconds": 68704,
+              "seconds": 68,
+              "source": "goal",
+              "tail": "ew_path_stays_unchanged_after_valid_child_implementation (test_engine_scaffold_routes.SubmoduleTestPreservation.test_accepted_rename_new_path_stays_unchanged_after_valid_child_implementation) ... ok\ntest_non_descendant_identical_child_tree_is_not_accepted_as_implementation (test_engine_scaffold_routes.SubmoduleTestPreservation.test_non_descendant_identical_child_tree_is_not_accepted_as_implementation) ... ok\n\n----------------------------------------------------------------------\nRan 19 tests in 68.527s\n\nOK\n"
+            },
+            {
+              "cmd": "python3 .github/scripts/run_product_validation.py --platform linux --local",
+              "exit": 1,
+              "milliseconds": 476408,
+              "seconds": 476,
+              "source": "verification",
+              "tail": "003, 401.53016286, 408.7219227830001, 427.9331419989994, 475.79407585699937, 454.10269758899994, 421.61623311099993, 418.4824017870005, 413.94129622699984, 371.5456907150001, 357.4754402990002, 374.71917669399954, 426.5933868279999, 317.7482551059993, 438.7792061730006], \"failures\": 1, \"errors\": 0, \"failure_ids\": [\"test_engine_lifecycle.LeaseTests.test_two_claims_in_the_same_second_have_one_winner\"], \"error_ids\": [], \"error\": \"Command '['/usr/bin/python3', 'local-tests']' returned non-zero exit status 1.\"}\n"
+            }
+          ],
+          "passed": false,
+          "timing": {
+            "baseline": {
+              "reason": "changed_commands_or_allocation",
+              "source": {
+                "finished_at": "2026-11-19T06:06:50Z",
+                "goal": 1050,
+                "goal_commit": "8b94114b547f60be5bb158aeb6fe4e950e526a93",
+                "merge_commit": "a8a2e7855f2dc0a4ca27331a94b930e4df222387",
+                "node": "run_tests",
+                "target": "dev",
+                "tree": "cec7a9e255d742af17652bb89c4a4adf97da0bba"
+              },
+              "status": "unavailable",
+              "verification": {
+                "caveat": "informational; machine load and concurrent goal-command workload may differ",
+                "delta_ms": 173959,
+                "source": {
+                  "finished_at": "2026-11-19T06:06:50Z",
+                  "goal": 1050,
+                  "goal_commit": "8b94114b547f60be5bb158aeb6fe4e950e526a93",
+                  "merge_commit": "a8a2e7855f2dc0a4ca27331a94b930e4df222387",
+                  "node": "run_tests",
+                  "target": "dev",
+                  "tree": "cec7a9e255d742af17652bb89c4a4adf97da0bba"
+                },
+                "status": "available",
+                "verification_ms": 302449,
+                "verification_plan_sha256": "92aebafa37cd4593016f4ae36266758d6462971d4b3f8d20cd6bfd73c14c2bc1"
+              }
+            },
+            "cpu_budget": 20,
+            "environment": {
+              "cpus": 20,
+              "platform": "linux",
+              "python": "3.14"
+            },
+            "goal_ms": 102526,
+            "parallel_commands": false,
+            "plan_sha256": "3ead26c9aeb004bdd71af720758ba03400d99d56576a695de529f5c17b706c30",
+            "total_ms": 578936,
+            "verification_ms": 476408,
+            "verification_plan_sha256": "92aebafa37cd4593016f4ae36266758d6462971d4b3f8d20cd6bfd73c14c2bc1",
+            "workers": {
+              "goal": 20,
+              "verification": 20
+            }
+          },
+          "tree": "6c739b7d10656d02f182111ac432dd9964c9b34a"
+        }
+      },
+      "reason": "new",
+      "status": "done"
+    },
     "test_design": {
       "attempt": 1,
       "correction_runs": 0,
