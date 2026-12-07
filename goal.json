@@ -9,6 +9,56 @@
   },
   "priority": "P2",
   "records": {
+    "adversary_design": {
+      "attempt": 1,
+      "correction_runs": 1,
+      "findings": [
+        {
+          "id": "adversary_design:1:1",
+          "impact": "An implementer can hide an unsupported child pin history and owned-test mutation behind a restored parent gitlink, publish blocked work, then have a new producer normalize it into accepted provenance. This removes an existing capture refusal and violates the retained mutation/restore and unsupported-history protection.",
+          "material": true,
+          "note": null,
+          "response": null,
+          "rounds": 1,
+          "status": "open",
+          "target": "design",
+          "target_attempt": 1,
+          "target_fp": "v1:sha256:dc508038b8b3b935b03eb479534bcdeb47d4892c5a9a66010acec0de886af96e",
+          "text": "Step 1's verify(lease.work) is insufficient before moving discovery to the current producer boundary. A real CLI journey can accept child tests, start implementation, commit an old helper mutation plus parent pin, restore the original child pin in a second parent commit, submit implementation blocked, then reopen/start test_design. Existing verify at the new lease passes because accepted..final is empty, while old capture rejects the intervening rewind. Inspect authenticated parent states across the prior-owned interval for mappings/gitlinks and verify each encountered child target before advancing; keep that proof separate from current-attempt candidate discovery, and fail closed if its interval cannot be established. Add the blocked implementation pointer-restore regression and corresponding mapping-restore case. Probe and evidence: /tmp/zzzops-g1053-adversary/probe.py and result.json.",
+          "upheld": false
+        }
+      ],
+      "finished_at": "2026-12-07T16:37:53Z",
+      "fp_parts": {
+        "def": "v1:sha256:dc145bce044fd2a77d598b0ad3c7716d0f6be4e7acaf468319ff291c84903a4d",
+        "inputs": {
+          "doc": "v1:blob:8a18261e2cf8cafb7dd33d9bb110a43b547f8ae5",
+          "spec": "v1:sha256:9731219751630b0db8fb940bfb29039e5ffd2d8e4cf1b4ef14dea62ccf29f962"
+        },
+        "policy": {},
+        "subject": "v1:sha256:dc508038b8b3b935b03eb479534bcdeb47d4892c5a9a66010acec0de886af96e"
+      },
+      "holder": "codex:poker-duel-20261207/zzzops1053-adversary-1",
+      "input_fp": "v1:sha256:162b97cf84755337fdbb6d6da6679ef333057429401cc840ccc4341d3da04c76",
+      "ok": true,
+      "output": {
+        "decision": "changes_requested",
+        "report": {
+          "blob": "aeef2aef9a9a8a879fd49387e1f79aaf58ab6fa6",
+          "commit": "59262f44d8fef09acd13b29a9fb48141cafb542a",
+          "path": ".zzzops/reviews/1053/adversary_design.md"
+        },
+        "summary": "Verify authenticated intervening parent gitlinks/mappings for owned children; endpoint-only verification misses mutation followed by pointer restoration."
+      },
+      "reason": "new",
+      "reviewed": {
+        "doc": {
+          "blob": "8a18261e2cf8cafb7dd33d9bb110a43b547f8ae5",
+          "commit": "fc58880e0a02e31821e72bc65dcbf0184d4d3feb"
+        }
+      },
+      "status": "done"
+    },
     "design": {
       "attempt": 1,
       "correction_runs": 0,
