@@ -532,23 +532,10 @@
       "status": "done"
     },
     "test_design": {
-      "attempt": 1,
+      "attempt": 2,
       "correction_runs": 0,
-      "findings": [
-        {
-          "id": "test_design:reopen:1",
-          "note": null,
-          "response": null,
-          "rounds": 1,
-          "status": "open",
-          "target": "test_design",
-          "target_attempt": 1,
-          "target_fp": "v1:sha256:a56bf8629bd3b155c7ba2fd7fa15bbc4adfb5224fb55f004ee9e872b9068fb89",
-          "text": "Add bounded real-Git regression coverage for existing blocked_findings capability with newer child-only blocked evidence and older last_output checkpoint, plus valid older-checkpoint reuse followed by no-op retry. Independent review_impl:1:1 repro baseline passes/current7ea fails because capture trusts stale completed output anchor. Keep approved ownership/history/candidate-boundary contracts, one frozen test file, no policy/schema changes or weaker assertions; source fix follows independent test review.",
-          "upheld": false
-        }
-      ],
-      "finished_at": "2026-12-07T17:13:42Z",
+      "findings": [],
+      "finished_at": "2026-12-07T17:55:40Z",
       "fp_parts": {
         "def": "v1:sha256:7cea203fccc83b8de6cb2a28d48b939836ddc98a2cb7481b63d3f918a4f07de8",
         "inputs": {
@@ -560,46 +547,54 @@
       "frozen": [
         ".agents/test_engine_scaffold_routes.py"
       ],
-      "holder": "codex:poker-duel-20261207/zzzops1053-test-design-1",
+      "holder": "codex:poker-duel-20261207/zzzops1053-test-design-2",
       "input_fp": "v1:sha256:f816271f43f37e7e8a1d74080b459320683799b673a0a6997a5bb51553a442bc",
       "ok": true,
       "output": {
         "commands": [
-          "python3 -B -m unittest discover -s .agents -p test_engine_scaffold_routes.py -k refreeze -v",
-          "PYTHONPATH=.agents python3 -B -m unittest -v test_engine_scaffold_capability test_engine_scaffold_routes.SubmoduleTestPreservation.test_implementation_pointer_advances_with_accepted_child_tests_unchanged test_engine_scaffold_routes.SubmoduleTestPreservation.test_implementation_cannot_change_only_child_helper test_engine_scaffold_routes.SubmoduleTestPreservation.test_implementation_cannot_delete_accepted_child_test test_engine_scaffold_routes.SubmoduleTestPreservation.test_implementation_cannot_rename_accepted_child_helper test_engine_scaffold_routes.SubmoduleTestPreservation.test_implementation_cannot_delete_accepted_child_helper test_engine_scaffold_routes.SubmoduleTestPreservation.test_implementation_cannot_change_a_newly_accepted_config test_engine_scaffold_routes.SubmoduleTestPreservation.test_earlier_child_test_stays_protected_after_noop_test_retry test_engine_scaffold_routes.SubmoduleTestPreservation.test_missing_child_object_database_fails_closed_with_provenance_diagnostic test_engine_scaffold_routes.SubmoduleTestPreservation.test_blocked_retry_preserves_child_path_even_after_it_is_restored_absent test_engine_scaffold_routes.SubmoduleTestPreservation.test_child_pointer_rewrite_to_an_ancestor_fails_closed test_engine_scaffold_routes.SubmoduleTestPreservation.test_mismatched_child_repository_mapping_fails_closed test_engine_scaffold_routes.SubmoduleTestPreservation.test_base_sync_preserves_child_tests_and_allows_implementation_advance test_engine_scaffold_routes.SubmoduleTestPreservation.test_final_integration_tree_contains_verified_child_implementation_pointer test_engine_scaffold_routes.SubmoduleTestPreservation.test_accepted_deletion_stays_absent_after_valid_child_implementation test_engine_scaffold_routes.SubmoduleTestPreservation.test_accepted_rename_old_path_stays_absent_after_valid_child_implementation test_engine_scaffold_routes.SubmoduleTestPreservation.test_accepted_rename_new_path_stays_unchanged_after_valid_child_implementation test_engine_scaffold_routes.SubmoduleTestPreservation.test_non_descendant_identical_child_tree_is_not_accepted_as_implementation"
+          "PYTHONPATH=.agents python3 -B -m unittest -v test_engine_scaffold_routes.SubmoduleTestPreservation.test_refreeze_blocked_findings_retains_newer_child_evidence_than_last_output",
+          "PYTHONPATH=.agents python3 -B -m unittest -v test_engine_scaffold_routes.SubmoduleTestPreservation.test_refreeze_older_owned_child_checkpoint_remains_consumable_by_next_noop"
         ],
         "cost": {
           "changed_tests": [
             {
-              "duration_ms": 20879,
-              "id_or_scope": "test_engine_scaffold_routes.SubmoduleTestPreservation: eleven G1053 refreeze tests selected by -k refreeze",
-              "observation": "Measured narrow real-Git/CLI run executes all 11 new tests: 7 meaningful pre-implementation failures and 4 passing provenance safeguards; 20.804s unittest runtime, 20879ms whole command. Failures expose mapping-migration refusal, runtime overcapture, whole-gitlink ownership not being validated, and descendant mutation/restore recapture. No dependency/fixture failures."
+              "duration_ms": 2846,
+              "id_or_scope": "test_engine_scaffold_routes.SubmoduleTestPreservation.test_refreeze_blocked_findings_retains_newer_child_evidence_than_last_output",
+              "observation": "Measured single real-Git/CLI regression reaches resumed producer submission and fails validation: submodule test checkpoint provenance is unavailable on the current implementation; failing pre-fix evidence."
+            },
+            {
+              "duration_ms": 3981,
+              "id_or_scope": "test_engine_scaffold_routes.SubmoduleTestPreservation.test_refreeze_older_owned_child_checkpoint_remains_consumable_by_next_noop",
+              "observation": "Measured single real-Git/CLI regression reaches resumed producer submission and fails validation: submodule test checkpoint provenance is unavailable on the current implementation; failing pre-fix evidence."
             }
           ],
-          "checkpoint": "d834ff389890ac9a7c3dab418760c2a0968b417c",
+          "checkpoint": "5c2e79942eb06c7f6dcad58727818db4ec7c29d4",
           "commands": [
             {
-              "cmd": "python3 -B -m unittest discover -s .agents -p test_engine_scaffold_routes.py -k refreeze -v",
-              "duration_ms": 20879,
+              "cmd": "PYTHONPATH=.agents python3 -B -m unittest -v test_engine_scaffold_routes.SubmoduleTestPreservation.test_refreeze_blocked_findings_retains_newer_child_evidence_than_last_output",
+              "duration_ms": 2846,
               "exit": 1
             },
             {
-              "cmd": "PYTHONPATH=.agents python3 -B -m unittest -v test_engine_scaffold_capability test_engine_scaffold_routes.SubmoduleTestPreservation.test_implementation_pointer_advances_with_accepted_child_tests_unchanged test_engine_scaffold_routes.SubmoduleTestPreservation.test_implementation_cannot_change_only_child_helper test_engine_scaffold_routes.SubmoduleTestPreservation.test_implementation_cannot_delete_accepted_child_test test_engine_scaffold_routes.SubmoduleTestPreservation.test_implementation_cannot_rename_accepted_child_helper test_engine_scaffold_routes.SubmoduleTestPreservation.test_implementation_cannot_delete_accepted_child_helper test_engine_scaffold_routes.SubmoduleTestPreservation.test_implementation_cannot_change_a_newly_accepted_config test_engine_scaffold_routes.SubmoduleTestPreservation.test_earlier_child_test_stays_protected_after_noop_test_retry test_engine_scaffold_routes.SubmoduleTestPreservation.test_missing_child_object_database_fails_closed_with_provenance_diagnostic test_engine_scaffold_routes.SubmoduleTestPreservation.test_blocked_retry_preserves_child_path_even_after_it_is_restored_absent test_engine_scaffold_routes.SubmoduleTestPreservation.test_child_pointer_rewrite_to_an_ancestor_fails_closed test_engine_scaffold_routes.SubmoduleTestPreservation.test_mismatched_child_repository_mapping_fails_closed test_engine_scaffold_routes.SubmoduleTestPreservation.test_base_sync_preserves_child_tests_and_allows_implementation_advance test_engine_scaffold_routes.SubmoduleTestPreservation.test_final_integration_tree_contains_verified_child_implementation_pointer test_engine_scaffold_routes.SubmoduleTestPreservation.test_accepted_deletion_stays_absent_after_valid_child_implementation test_engine_scaffold_routes.SubmoduleTestPreservation.test_accepted_rename_old_path_stays_absent_after_valid_child_implementation test_engine_scaffold_routes.SubmoduleTestPreservation.test_accepted_rename_new_path_stays_unchanged_after_valid_child_implementation test_engine_scaffold_routes.SubmoduleTestPreservation.test_non_descendant_identical_child_tree_is_not_accepted_as_implementation",
-              "duration_ms": 26228,
-              "exit": 0
+              "cmd": "PYTHONPATH=.agents python3 -B -m unittest -v test_engine_scaffold_routes.SubmoduleTestPreservation.test_refreeze_older_owned_child_checkpoint_remains_consumable_by_next_noop",
+              "duration_ms": 3981,
+              "exit": 1
             }
           ],
-          "summary": "Red-first tests-only checkpoint. New tests intentionally fail on unchanged engine (11 run, 7 fail); original 17 real-Git SubmoduleTestPreservation safeguards and both scaffold capability tests pass (19 run, 0 fail). Timings are observed integer milliseconds; no implementation-green evidence is claimed. Logs: /tmp/zzzops-g1053-test-design/new-tests.log and baseline.log.",
-          "total_ms": 47107
+          "summary": "Two individually measured targeted real-Git CLI regressions are red on current implementation, both at the specific stale output/evidence anchor validation. Existing accepted eleven cases are unchanged. No source/schema/policy modifications; no implementation-green evidence claimed. Prior formal baselines are not repeated before source correction.",
+          "total_ms": 6827
+        },
+        "responses": {
+          "test_design:reopen:1": "fixed: added two bounded real-Git/CLI regressions in the existing frozen test file. The blocked_findings journey proves last_output retains the old completed checkpoint while child_scope has a newer accepted pin, then requires successful resumed capture with the transient path retained absent. The owned-child journey requires valid older-checkpoint reuse to remain consumable by a subsequent no-op, preserving owned entries without runtime overcapture. All eleven earlier accepted cases and provenance guards remain unchanged."
         },
         "tests": {
           "base": "d6dc3cabda1b289023c56798c22c9f3226a4f1af",
-          "change": "b79a8a2ccba610c7585bb1459157ab8be95daf45",
-          "commit": "d834ff389890ac9a7c3dab418760c2a0968b417c",
-          "tree": "70f0987a902600b54e14ed3527e098654936b6f5"
+          "change": "25a71a76cf4165518ac8dc3f46e17b53e1375519",
+          "commit": "5c2e79942eb06c7f6dcad58727818db4ec7c29d4",
+          "tree": "cd5b5a36e7a290700ca2baeba18487762ebe4f38"
         }
       },
-      "reason": "new",
+      "reason": "reopened",
       "status": "done"
     }
   },
