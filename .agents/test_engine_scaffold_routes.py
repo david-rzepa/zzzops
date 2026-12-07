@@ -268,6 +268,8 @@ class SubmoduleTestPreservation(unittest.TestCase):
         if ('conditional_review_routes' in CAPABILITIES
                 and 'conditional_review_routes' not in policy['settings']['engine']['requires']):
             policy['settings']['engine']['requires'].append('conditional_review_routes')
+        if self._testMethodName == 'test_refreeze_never_converts_an_older_whole_gitlink_freeze':
+            policy['settings']['engine']['requires'].remove('conditional_review_routes')
         workflow = checkpoint_workflow()
         integrate = copy.deepcopy(fx.load_template('workflow.json')['graphs']['default']['nodes']['integrate'])
         integrate['inputs'] = {'base':{'from':'base.base_commit'}, 'code':{'from':'implement.code.tree'},
@@ -537,6 +539,198 @@ class SubmoduleTestPreservation(unittest.TestCase):
         rc, out = self.writer.submit(self.g, 'implement', card, {'summary':'Changed'}, ok=False)
         self.assertNotEqual(0, rc, out)
         self.assertTrue(any(x in json.dumps(out).lower() for x in ('ancestor','rewrite','descendant','provenance')), out)
+
+
+    # G1053: ownership survives implementation, while new candidates start at
+    # the current producer lease. All operations below use real local Git/CLI.
+    def refreeze_record(self):
+        return self.w.ok('a', 'show', str(self.g), '--json')['goal']['records']['test_design']
+
+    def refreeze_retry(self, checkpoint=None):
+        self.w.ok('a', 'reopen', str(self.g), 'test_design', '--note', 'Revise test coverage')
+        card = self.writer.start(self.g, 'test_design')
+        output = {'commands': ['true'], 'responses': {
+            c['id']: 'fixed: retained prior tests' for c in card.get('corrections', [])}}
+        if checkpoint:
+            output['tests'] = {'commit': checkpoint}
+        return card, output
+
+    def parent_tests_then_package_migration(self):
+        card = self.writer.start(self.g, 'test_design')
+        checkpoint = self.parent.commit({f'tests/ordered_deal_{i}.py': f'assert {i} == {i}\n'
+                                         for i in range(5)}, 'test: five parent behavior tests')
+        self.writer.submit(self.g, 'test_design', card, {'commands': ['true']})
+        original = self.refreeze_record()
+        self.assertEqual(5, len(original['frozen']))
+        self.assertEqual({}, original['child_scope']['children'])
+        card = self.reviewer.start(self.g, 'review_tests')
+        self.reviewer.submit(self.g, 'review_tests', card,
+                             {'decision': 'approved', 'summary': 'Reviewed', 'findings': []}, artifact='Reviewed\n')
+        card = self.writer.start(self.g, 'implement')
+        self.child.commit({'Runtime/value.py': 'value = 1\n'}, 'feat: advance Cards runtime')
+        views = fx.make_repo(self.tmp, 'views', env=self.w.env)
+        views.commit({'Runtime/screen.py': 'screen = 1\n'}, 'feat: ScreenNav Views runtime')
+        self.parent.git('-c', 'protocol.file.allow=always', 'submodule', 'add', '-q', views.path, 'Packages/views')
+        self.parent.commit({}, 'feat: advance Cards and migrate ScreenNav Views mapping')
+        self.writer.submit(self.g, 'implement', card, {'summary': 'Production package migration'})
+        return original, checkpoint
+
+    def test_parent_only_refreeze_after_implementation_mapping_migration(self):
+        original, _ = self.parent_tests_then_package_migration()
+        card, output = self.refreeze_retry()
+        self.parent.commit({'tests/ordered_deal_0.py': 'assert 0 == 0  # Singleton\n',
+                            'tests/ordered_deal_1.py': 'assert 1 == 1  # Singleton\n'},
+                           'test: repair two OrderedDeal lifetimes')
+        self.writer.submit(self.g, 'test_design', card, output)
+        record = self.refreeze_record()
+        self.assertEqual(original['frozen'], record['frozen'])
+        self.assertEqual({}, record['child_scope']['children'])
+        self.assertEqual('done', record['status'])
+
+    def test_noop_and_older_checkpoint_refreeze_after_mapping_migration(self):
+        original, checkpoint = self.parent_tests_then_package_migration()
+        for selected in (None, checkpoint):
+            card, output = self.refreeze_retry(selected)
+            self.writer.submit(self.g, 'test_design', card, output)
+            record = self.refreeze_record()
+            self.assertEqual(original['frozen'], record['frozen'])
+            self.assertEqual({}, record['child_scope']['children'])
+
+    def test_refreeze_first_child_tests_after_migration_capture_only_current_attempt(self):
+        original, _ = self.parent_tests_then_package_migration()
+        card, output = self.refreeze_retry()
+        views = fx.GitDir(self.parent.path + '/Packages/views', self.w.env)
+        baseline = views.git('rev-parse', 'HEAD')
+        tip = views.commit({'Tests/screen.py': 'assert True\n',
+                            'Tests/config.json': '{"mode":"safe"}\n'}, 'test: Views behavior and configuration')
+        self.parent.commit({}, 'test: update Views test pointer')
+        self.writer.submit(self.g, 'test_design', card, output)
+        record = self.refreeze_record()
+        self.assertEqual(original['frozen'], record['frozen'])
+        self.assertEqual({'Packages/views'}, set(record['child_scope']['children']))
+        child = record['child_scope']['children']['Packages/views']
+        self.assertEqual(baseline, child['baseline'])
+        self.assertEqual(tip, child['accepted'])
+        self.assertEqual({'Tests/screen.py', 'Tests/config.json'}, set(child['entries']))
+
+    def implementation_runtime_advance(self):
+        card = self.writer.start(self.g, 'implement')
+        self.child.commit({'Runtime/value.py': 'value = 1\n'}, 'feat: advance package runtime')
+        self.parent.commit({}, 'feat: advance package pointer')
+        self.writer.submit(self.g, 'implement', card, {'summary': 'Runtime implementation'})
+
+    def test_refreeze_owned_child_noop_then_new_tests_do_not_capture_runtime_gap(self):
+        self.accepted_tests()
+        original = self.refreeze_record()['child_scope']['children']['Packages/example']
+        self.implementation_runtime_advance()
+        card, output = self.refreeze_retry()
+        self.writer.submit(self.g, 'test_design', card, output)
+        child = self.refreeze_record()['child_scope']['children']['Packages/example']
+        self.assertEqual(original['entries'], child['entries'])
+        self.assertEqual(original['baseline'], child['baseline'])
+        card, output = self.refreeze_retry()
+        self.child.commit({'Tests/config.json': '{"mode":"safe"}\n',
+                           'Tests/probe.py': 'from helper import expected\nassert expected() == 1  # revised\n'},
+                          'test: extend and revise owned child tests')
+        self.parent.commit({}, 'test: advance child tests')
+        self.writer.submit(self.g, 'test_design', card, output)
+        child = self.refreeze_record()['child_scope']['children']['Packages/example']
+        self.assertEqual(set(original['entries']) | {'Tests/config.json'}, set(child['entries']))
+        self.assertEqual(original['baseline'], child['baseline'])
+        self.assertNotEqual(original['entries']['Tests/probe.py'], child['entries']['Tests/probe.py'])
+
+    def test_refreeze_retains_accepted_child_deletions_and_rename_entries(self):
+        self.accept_child_deletion_and_rename()
+        original = self.refreeze_record()['child_scope']['children']['Packages/example']
+        self.assertIsNone(original['entries']['Tests/legacy.py'])
+        self.assertIsNone(original['entries']['Tests/rename_me.py'])
+        self.implementation_runtime_advance()
+        card, output = self.refreeze_retry()
+        self.writer.submit(self.g, 'test_design', card, output)
+        child = self.refreeze_record()['child_scope']['children']['Packages/example']
+        self.assertEqual(original['entries'], child['entries'])
+        self.assertEqual(original['baseline'], child['baseline'])
+
+    def assert_blocked_implementation_gap_refused(self, mode):
+        from types import SimpleNamespace
+        from engine import child_scope
+        self.accepted_tests()
+        original = self.refreeze_record()
+        accepted = self.child.git('rev-parse', 'HEAD')
+        mapping = (Path(self.parent.path) / '.gitmodules').read_text()
+        card = self.writer.start(self.g, 'implement')
+        if mode == 'mapping_restore':
+            self.parent.git('config', '-f', '.gitmodules', 'submodule.Packages/example.url', '/untrusted/substitution')
+            self.parent.commit({}, 'fix: substitute package mapping temporarily')
+            self.parent.commit({'.gitmodules': mapping}, 'fix: restore original mapping')
+        else:
+            mutation = ({'Runtime/branch.py': 'value = 9\n'} if mode == 'clean_rewind' else
+                        {'Tests/helper.py': 'def expected(): return 0\n'})
+            self.child.commit(mutation, 'fix: advance child during implementation')
+            self.parent.commit({}, 'fix: pin mutated owned test')
+            if mode in ('rewind', 'sibling', 'clean_rewind'):
+                self.child.git('checkout', '-q', accepted)
+                if mode == 'sibling':
+                    self.child.commit({'Runtime/sibling.py': 'value = 2\n'}, 'feat: clean sibling implementation')
+            else:
+                self.child.commit({'Tests/helper.py': 'def expected(): return 1\n'}, 'fix: restore owned helper')
+            self.parent.commit({}, 'fix: restore clean child content')
+        self.writer.submit(self.g, 'implement', card,
+                           blocked={'waiting_for': 'agent', 'instructions': 'Revise test coverage'})
+        card, output = self.refreeze_retry()
+        # The final snapshot can look clean while excluding a bad intermediate
+        # parent pin/mapping; authenticating only this endpoint is insufficient.
+        if mode != 'descendant_restore':
+            with fx.env_of(self.w.env):
+                session = SimpleNamespace(git=fx.engine_git(self.w.clones['a']))
+                child_scope.verify(session, self.g, self.parent.git('rev-parse', 'HEAD'), original['child_scope'])
+        before = self.w.ok('a', 'show', str(self.g), '--json')
+        workref = self.w.remote_git('rev-parse', f'refs/heads/zzzops/work/g{self.g}')
+        for blocked in (None, {'waiting_for': 'agent', 'instructions': 'Continue producer later'}):
+            rc, result = self.writer.submit(self.g, 'test_design', card, output, blocked=blocked, ok=False)
+            self.assertNotEqual(0, rc, result)
+            self.assertIn(result['error']['code'], ('validation', 'test_freeze'), result)
+            self.assertTrue(any(term in json.dumps(result).lower() for term in
+                                ('submodule', 'mapping', 'provenance', 'descendant', 'helper.py')), result)
+            after = self.w.ok('a', 'show', str(self.g), '--json')
+            self.assertEqual(before['goal_commit'], after['goal_commit'])
+            self.assertEqual(before['goal']['records']['test_design'], after['goal']['records']['test_design'])
+            self.assertEqual(workref, self.w.remote_git('rev-parse', f'refs/heads/zzzops/work/g{self.g}'))
+
+    def test_refreeze_rejects_blocked_gap_owned_mutation_then_rewind(self):
+        self.assert_blocked_implementation_gap_refused('rewind')
+
+    def test_refreeze_rejects_blocked_gap_owned_mutation_then_clean_sibling(self):
+        self.assert_blocked_implementation_gap_refused('sibling')
+
+    def test_refreeze_rejects_blocked_gap_mapping_substitution_then_restoration(self):
+        self.assert_blocked_implementation_gap_refused('mapping_restore')
+
+    def test_refreeze_rejects_blocked_gap_owned_mutation_then_descendant_restoration(self):
+        self.assert_blocked_implementation_gap_refused('descendant_restore')
+
+    def test_refreeze_rejects_blocked_gap_clean_child_pin_rewind(self):
+        self.assert_blocked_implementation_gap_refused('clean_rewind')
+
+    def test_refreeze_never_converts_an_older_whole_gitlink_freeze(self):
+        # Publish a genuine older-policy producer, then enable the current
+        # capability through integration policy. Never fabricate a stored record.
+        self.accepted_tests()
+        original = self.refreeze_record()
+        self.assertIn('Packages/example', original['frozen'])
+        self.assertNotIn('child_scope', original)
+        policy = copy.deepcopy(self.w.policy)
+        policy['settings']['engine']['requires'].append('conditional_review_routes')
+        self.w.push_dev({'.zzzops/POLICY.json': json.dumps(policy)}, 'chore: enable child provenance capability')
+        card, output = self.refreeze_retry()
+        before = self.w.ok('a', 'show', str(self.g), '--json')
+        rc, result = self.writer.submit(self.g, 'test_design', card, output, ok=False)
+        self.assertNotEqual(0, rc, result)
+        self.assertTrue(any(term in json.dumps(result).lower() for term in
+                            ('gitlink', 'ownership', 'provenance', 'scope')), result)
+        after = self.w.ok('a', 'show', str(self.g), '--json')
+        self.assertEqual(before['goal_commit'], after['goal_commit'])
+        self.assertEqual(original['frozen'], after['goal']['records']['test_design']['frozen'])
 
 
 class PolicyAdoptionJourneys(unittest.TestCase):
