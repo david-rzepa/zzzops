@@ -84,10 +84,66 @@ def _entry(repo, commit, path):
     return meta.decode()
 
 
-def capture(s, lease, end, prior):
+def capture(s, lease, end, record, checkpoint_key=None):
     """Return frozen parent paths and immutable evidence for child paths."""
-    start = (prior or {}).get('parent_start') or lease.work
-    prior_children = (prior or {}).get('children', {})
+    record = record or {}
+    prior = record.get('child_scope') or {}
+    prior_children = prior.get('children', {})
+    start = lease.work
+    old_start = prior.get('parent_start')
+    frozen = set(record.get('frozen') or [])
+    # A raw frozen gitlink represents whole-object ownership, not child entries.
+    # Never reinterpret it as a narrower child scope.
+    if record and (old_start or prior_children or frozen):
+        anchor = old_start
+        output = record.get('output') or record.get('last_output') or {}
+        checkpoint = (output.get(checkpoint_key) or {}).get('commit')
+        segments = record.get('pending_segments') or []
+        if segments:
+            checkpoint = segments[-1]['end']
+        if checkpoint:
+            anchor = checkpoint
+        def matches_saved(commit):
+            links = _links(s.git, commit)
+            mapping = _mapping(s.git, commit)
+            return all(links.get(p) == e['accepted'] and mapping == e['mapping']
+                       for p, e in prior_children.items())
+        # A retained last_output or an intentionally older checkpoint need not
+        # identify the position at which this child evidence was captured.
+        # In that case the recorded capture start is the conservative bound.
+        if prior_children and checkpoint and s.git.exists(checkpoint) and not matches_saved(checkpoint):
+            anchor = old_start
+            checkpoint = None
+        if not anchor or not start or not s.git.exists(anchor) or not s.git.is_ancestor(anchor, start):
+            # Ordinary repositories retain their rebase exemption.
+            if prior_children or (anchor and _links(s.git, anchor)) or (start and _links(s.git, start)):
+                raise Refused('validation', 'submodule test checkpoint provenance is unavailable')
+        else:
+            history = [anchor, *s.git.out('rev-list', '--reverse', f'{anchor}..{start}').split()]
+            # Older blocked child-only records lack an explicit end. Select the
+            # earliest matching saved vector, never a later convenient endpoint.
+            for c in history:
+                if frozen & set(_links(s.git, c)):
+                    raise Refused('validation', 'whole frozen submodule provenance cannot be converted')
+            if prior_children and not checkpoint:
+                matches = [i for i, c in enumerate(history) if matches_saved(c)]
+                if not matches:
+                    raise Refused('validation', 'submodule test checkpoint provenance is unavailable')
+                history = history[matches[0]:]
+            if prior_children:
+                if any(_links(s.git, history[0]).get(p) != e['accepted'] or
+                       _mapping(s.git, history[0]) != e['mapping'] for p, e in prior_children.items()):
+                    raise Refused('validation', 'submodule test checkpoint provenance is unavailable')
+                previous = None
+                for c in history:
+                    verify(s, lease.goal, c, prior)
+                    links = _links(s.git, c)
+                    if previous:
+                        for path in prior_children:
+                            repo = _child(s, lease.goal, path)
+                            if _git(repo, 'merge-base', '--is-ancestor', previous[path], links[path], missing_ok=True) is None:
+                                raise Refused('validation', 'submodule implementation history is not a descendant', details={'path': path})
+                    previous = links
     # Rebased ordinary repositories need no child provenance. Do not impose a
     # submodule ancestry requirement where no child gitlinks are involved.
     if not prior_children and not _links(s.git, end) and (not start or not _links(s.git, start)):
@@ -96,6 +152,8 @@ def capture(s, lease, end, prior):
                 if _links(s.git, commit):
                     raise Refused('validation', 'submodule was added and removed without a verifiable baseline')
         return {'parent_start': end, 'children': {}}
+    if start and end != start and s.git.is_ancestor(end, start):
+        return {'parent_start': start, 'children': prior_children}
     if not start or not s.git.is_ancestor(start, end):
         raise Refused('validation', 'submodule test checkpoint provenance is unavailable')
     commits = s.git.out('rev-list', '--reverse', f'{start}..{end}').split()
@@ -116,7 +174,9 @@ def capture(s, lease, end, prior):
         initial = saved.get('baseline') or links[0].get(path)
         if not initial:
             raise Refused('validation', 'submodule baseline missing', details={'path': path})
-        prev = initial
+        prev = links[0].get(path)
+        if not prev:
+            raise Refused('validation', 'submodule baseline missing', details={'path': path})
         protected = set((saved.get('entries') or {}).keys())
         for state in links:
             target = state.get(path)

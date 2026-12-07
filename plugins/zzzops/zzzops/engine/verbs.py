@@ -491,7 +491,7 @@ def blocked_record(s, res, doc, X, L, r0, b, ident, work):
             and any(n.get("preserve") == X for n in res.graph.nodes.values())):
         from engine import child_scope
         head = wt.local_tip(s.git, g)
-        extra["child_scope"] = child_scope.capture(s, L, head, (r0 or {}).get("child_scope"))
+        extra["child_scope"] = child_scope.capture(s, L, head, r0, res.graph.checkpoint_outputs(X)[0])
     return rec.record("blocked", False, L.attempt, L.holder, L.reason, r0, L.input_fp, L.fp_parts, None, [], s.now,
                       prompt=L.prompt, graph=res.graph, node=X, settings=s.settings, blocked=blocked, **extra)
 
@@ -596,7 +596,7 @@ def done_record(s, res, doc, X, L, r0, out_in, artifact, ident, work):
                 frozen = frozen_paths(s, r0, L, out[k], ident, replay_map, scope_selection, scope_review)
                 if "conditional_review_routes" in schemas.required_caps(s.settings):
                     from engine import child_scope
-                    child_evidence = child_scope.capture(s, L, c, (r0 or {}).get("child_scope"))
+                    child_evidence = child_scope.capture(s, L, c, r0, k)
                     frozen = sorted(set(frozen) - set(child_evidence["children"]))
             scope = rec.checkpoint_scope(graph, X, {"frozen": frozen} if frozen is not None else (r0 or {}))
             if child_evidence and scope is not None:
