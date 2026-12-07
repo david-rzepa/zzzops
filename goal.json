@@ -534,7 +534,20 @@
     "test_design": {
       "attempt": 1,
       "correction_runs": 0,
-      "findings": [],
+      "findings": [
+        {
+          "id": "test_design:reopen:1",
+          "note": null,
+          "response": null,
+          "rounds": 1,
+          "status": "open",
+          "target": "test_design",
+          "target_attempt": 1,
+          "target_fp": "v1:sha256:a56bf8629bd3b155c7ba2fd7fa15bbc4adfb5224fb55f004ee9e872b9068fb89",
+          "text": "Add bounded real-Git regression coverage for existing blocked_findings capability with newer child-only blocked evidence and older last_output checkpoint, plus valid older-checkpoint reuse followed by no-op retry. Independent review_impl:1:1 repro baseline passes/current7ea fails because capture trusts stale completed output anchor. Keep approved ownership/history/candidate-boundary contracts, one frozen test file, no policy/schema changes or weaker assertions; source fix follows independent test review.",
+          "upheld": false
+        }
+      ],
       "finished_at": "2026-12-07T17:13:42Z",
       "fp_parts": {
         "def": "v1:sha256:7cea203fccc83b8de6cb2a28d48b939836ddc98a2cb7481b63d3f918a4f07de8",
