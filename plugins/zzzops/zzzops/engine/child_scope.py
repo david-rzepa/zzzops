@@ -103,6 +103,17 @@ def capture(s, lease, end, record, checkpoint_key=None):
             checkpoint = segments[-1]['end']
         if checkpoint:
             anchor = checkpoint
+        def matches_saved(commit):
+            links = _links(s.git, commit)
+            mapping = _mapping(s.git, commit)
+            return all(links.get(p) == e['accepted'] and mapping == e['mapping']
+                       for p, e in prior_children.items())
+        # A retained last_output or an intentionally older checkpoint need not
+        # identify the position at which this child evidence was captured.
+        # In that case the recorded capture start is the conservative bound.
+        if prior_children and checkpoint and s.git.exists(checkpoint) and not matches_saved(checkpoint):
+            anchor = old_start
+            checkpoint = None
         if not anchor or not start or not s.git.exists(anchor) or not s.git.is_ancestor(anchor, start):
             # Ordinary repositories retain their rebase exemption.
             if prior_children or (anchor and _links(s.git, anchor)) or (start and _links(s.git, start)):
@@ -111,16 +122,14 @@ def capture(s, lease, end, record, checkpoint_key=None):
             history = [anchor, *s.git.out('rev-list', '--reverse', f'{anchor}..{start}').split()]
             # Older blocked child-only records lack an explicit end. Select the
             # earliest matching saved vector, never a later convenient endpoint.
-            if prior_children and not checkpoint:
-                matches = [i for i, c in enumerate(history) if all(
-                    _links(s.git, c).get(p) == e['accepted'] and _mapping(s.git, c) == e['mapping']
-                    for p, e in prior_children.items())]
-                if not matches:
-                    raise Refused('validation', 'submodule test checkpoint provenance is unavailable')
-                history = history[matches[0]:]
             for c in history:
                 if frozen & set(_links(s.git, c)):
                     raise Refused('validation', 'whole frozen submodule provenance cannot be converted')
+            if prior_children and not checkpoint:
+                matches = [i for i, c in enumerate(history) if matches_saved(c)]
+                if not matches:
+                    raise Refused('validation', 'submodule test checkpoint provenance is unavailable')
+                history = history[matches[0]:]
             if prior_children:
                 if any(_links(s.git, history[0]).get(p) != e['accepted'] or
                        _mapping(s.git, history[0]) != e['mapping'] for p, e in prior_children.items()):
