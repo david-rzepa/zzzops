@@ -311,21 +311,21 @@
       "status": "done"
     },
     "merge": {
-      "attempt": 2,
+      "attempt": 3,
       "blocked": {
         "category": "external",
         "op_state": {
           "pending_since": 1796671962,
-          "polls": 2
+          "polls": 3
         },
         "reason": "GitHub blocks the merge (required reviews, checks, signatures or queue); satisfy it on GitHub or merge there",
-        "repeats": 2,
-        "retry_after": "2026-12-07T20:34:52Z",
+        "repeats": 3,
+        "retry_after": "2026-12-07T21:07:44Z",
         "waiting_for": "time"
       },
       "correction_runs": 0,
       "findings": [],
-      "finished_at": "2026-12-07T20:04:52Z",
+      "finished_at": "2026-12-07T20:37:44Z",
       "fp_parts": {
         "def": "v1:sha256:419e27874c23acb41b4a93f50e046ea22acb7c295474856cd3665d891f16a67a",
         "inputs": {
@@ -333,7 +333,7 @@
         },
         "policy": {}
       },
-      "holder": "codex:poker-duel-20261207/zzzops1053-merge-retry-2",
+      "holder": "codex:poker-duel-20261207/zzzops1053-merge-retry-3",
       "input_fp": "v1:sha256:7a5f6b8ae7d74312eb2e37ad75589e4b08df133a45ff4b9cecda1ada979ef6db",
       "ok": false,
       "output": null,
