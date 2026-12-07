@@ -177,6 +177,35 @@
       "reason": "stale",
       "status": "done"
     },
+    "implement": {
+      "attempt": 1,
+      "correction_runs": 0,
+      "findings": [],
+      "finished_at": "2026-12-07T17:28:32Z",
+      "fp_parts": {
+        "def": "v1:sha256:9c052bb6681347bacb0b151f833e41346029e55474cbdb9c1b683bfc63c4d2ad",
+        "inputs": {
+          "base": "v1:sha256:06a47a32b0b1e47d0a06f93b4415dcfe172e62f3f8fc62370d8f7942cab7e026",
+          "doc": "v1:blob:a31589fae6ecdb8da14b919831afa5c8e72b991d",
+          "tests": "v1:sha256:a1906b96e04fcff51355ff1ecd5945f5fe734270913c21202708de1a4ff112c2"
+        },
+        "policy": {}
+      },
+      "holder": "codex:poker-duel-20261207/zzzops1053-implement-1",
+      "input_fp": "v1:sha256:c86d61d9168a12a03ac669cde459f9622ac9cbbe7bab8cd5bc333ee270acf08f",
+      "ok": true,
+      "output": {
+        "code": {
+          "base": "d6dc3cabda1b289023c56798c22c9f3226a4f1af",
+          "change": "8808d113a3217e3e1ec2f8844dfb35d867af737d",
+          "commit": "7ea63bf75166b0cc3be173e6a9484ead1c074e64",
+          "tree": "6c739b7d10656d02f182111ac432dd9964c9b34a"
+        },
+        "summary": "Bound child test discovery to the current producer lease while verifying retained ownership across every intervening parent state and child pin. Both completed and blocked producers preserve prior child entries and reject ambiguous whole-gitlink provenance. Focused 11 and 19 card cases, 47 scaffold cases, 42 scope cases, and Linux local product validation (1,267 tests; /tmp/zzzops-g1053-product-validation.json) passed. The real Poker Duel G9 pilot used source 597191cb5cb2c6ec9738fc0bfc39cc511f1fed85 and successfully retained exactly five parent paths and no child evidence; the later compatibility commit only restores a default argument for existing direct callers."
+      },
+      "reason": "new",
+      "status": "done"
+    },
     "review_design": {
       "attempt": 2,
       "correction_runs": 1,
