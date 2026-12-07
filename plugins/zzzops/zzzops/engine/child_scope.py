@@ -84,7 +84,7 @@ def _entry(repo, commit, path):
     return meta.decode()
 
 
-def capture(s, lease, end, record, checkpoint_key):
+def capture(s, lease, end, record, checkpoint_key=None):
     """Return frozen parent paths and immutable evidence for child paths."""
     record = record or {}
     prior = record.get('child_scope') or {}
