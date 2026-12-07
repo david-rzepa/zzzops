@@ -331,15 +331,27 @@
         {
           "carrier_fp": "v1:sha256:05c8b3a34a4a5754d7191740aa6bd4d752677c15e8f7e5b8270439981ce33b0c",
           "id": "run_tests:failed",
-          "note": null,
+          "note": "withdrawn: run_tests reopened (Re-observe unchanged source 7ea63bf75166b0cc3be173e6a9484ead1c074e64 after one existing LeaseTests.test_two_claims_in_the_same_second_have_one_winner failure in full inventory. Exact assertion trace was truncated by command tail; cause unconfirmed. Isolated real-Git test passed 40 consecutive repetitions and prior full local inventory passed1267. No code/test/policy changes. Full canonical gate is rerun, not skipped; retain prior failed receipt.)",
           "repeats": 1,
           "response": null,
           "rounds": 1,
-          "status": "open",
+          "status": "waived",
           "target": "implement",
           "target_attempt": 1,
           "target_fp": "v1:sha256:6e5e9c7f49e1c8e09eb3d87e063871f1b8c28d27dd918d95cabe9cb562ca0ac1",
           "text": "`python3 .github/scripts/run_product_validation.py --platform linux --local` exited 1:\n003, 401.53016286, 408.7219227830001, 427.9331419989994, 475.79407585699937, 454.10269758899994, 421.61623311099993, 418.4824017870005, 413.94129622699984, 371.5456907150001, 357.4754402990002, 374.71917669399954, 426.5933868279999, 317.7482551059993, 438.7792061730006], \"failures\": 1, \"errors\": 0, \"failure_ids\": [\"test_engine_lifecycle.LeaseTests.test_two_claims_in_the_same_second_have_one_winner\"], \"error_ids\": [], \"error\": \"Command '['/usr/bin/python3', 'local-tests']' returned non-zero exit status 1.\"}\n",
+          "upheld": false
+        },
+        {
+          "id": "run_tests:reopen:1",
+          "note": null,
+          "response": null,
+          "rounds": 1,
+          "status": "open",
+          "target": "run_tests",
+          "target_attempt": 1,
+          "target_fp": "v1:sha256:f9cbdcb0923eccad51542fa2d2838c58dc1fb15d252e0c2b713985ad8a9c6c82",
+          "text": "Re-observe unchanged source 7ea63bf75166b0cc3be173e6a9484ead1c074e64 after one existing LeaseTests.test_two_claims_in_the_same_second_have_one_winner failure in full inventory. Exact assertion trace was truncated by command tail; cause unconfirmed. Isolated real-Git test passed 40 consecutive repetitions and prior full local inventory passed1267. No code/test/policy changes. Full canonical gate is rerun, not skipped; retain prior failed receipt.",
           "upheld": false
         }
       ],
