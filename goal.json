@@ -321,7 +321,7 @@
       "status": "done"
     },
     "review_impl": {
-      "attempt": 1,
+      "attempt": 2,
       "correction_runs": 1,
       "findings": [
         {
@@ -332,7 +332,7 @@
           "note": null,
           "response": null,
           "rounds": 1,
-          "status": "open",
+          "status": "resolved",
           "target": "implement",
           "target_attempt": 1,
           "target_fp": "v1:sha256:6e5e9c7f49e1c8e09eb3d87e063871f1b8c28d27dd918d95cabe9cb562ca0ac1",
@@ -340,14 +340,14 @@
           "upheld": false
         }
       ],
-      "finished_at": "2026-12-07T17:52:31Z",
+      "finished_at": "2026-12-07T18:22:07Z",
       "fp_parts": {
         "def": "v1:sha256:ba0e80cd449a16330f3e62cea7fab93aad71b666081fd28f1c0386cf4f3d2d24",
         "inputs": {
           "base": "v1:sha256:06a47a32b0b1e47d0a06f93b4415dcfe172e62f3f8fc62370d8f7942cab7e026",
-          "code": "v1:sha256:5a71d07fdfbbb9b8b31f8cacdc02d29c1c1555bab6e7102430e62cb46a8d3de2",
+          "code": "v1:sha256:da690f22ffe36327f673e9b4e885bfa9f27b1a8d491d8280646d511b3b8bd681",
           "doc": "v1:blob:a31589fae6ecdb8da14b919831afa5c8e72b991d",
-          "tests": "v1:sha256:a1906b96e04fcff51355ff1ecd5945f5fe734270913c21202708de1a4ff112c2"
+          "tests": "v1:sha256:4b8d3a50dc3e8684e6a648311ef591c0eca9f45512320d72d4664d804dd87113"
         },
         "lenses": [
           "compliance",
@@ -357,27 +357,27 @@
           "craft"
         ],
         "policy": {},
-        "subject": "v1:sha256:6e5e9c7f49e1c8e09eb3d87e063871f1b8c28d27dd918d95cabe9cb562ca0ac1"
+        "subject": "v1:sha256:341e3077745a9bf86f3b078dd3ea7a48e850b31d4cbf5cc9491d561ddbc654e6"
       },
-      "holder": "codex:poker-duel-20261207/zzzops1053-implementation-review-1",
-      "input_fp": "v1:sha256:f5cfcd01b6490a76225e5894bb38c1d5f855a298290659707650eff090224a6b",
+      "holder": "codex:poker-duel-20261207/zzzops1053-implementation-review-2",
+      "input_fp": "v1:sha256:62017b5c31b44fd342fe2846ff9a724ec33ce0d5105c5cc30ef97a9dbb11115a",
       "ok": true,
       "output": {
-        "decision": "changes_requested",
+        "decision": "approved",
         "report": {
-          "blob": "effceb6f94bdca019341013dc920c19a7553a68c",
-          "commit": "978a36f1a61eb849c907ede8080091344280b293",
+          "blob": "a5baf8fe9725dc21471af30352923bf0258bea94",
+          "commit": "a59719afb524944d07d42840c67fd451c74bca9a",
           "path": ".zzzops/reviews/1053/review_impl.md"
         },
-        "summary": "Fix stale output-checkpoint anchor selection: supported blocked_findings child-only retries regress, and owned-child older-checkpoint reuse can make the following no-op fail."
+        "summary": "Approved: stale output checkpoints now use an authenticated conservative saved-vector fallback while preserving complete history and raw-gitlink guards; both original compatibility reproductions pass."
       },
-      "reason": "new",
+      "reason": "stale",
       "reviewed": {
         "code": {
           "base": "d6dc3cabda1b289023c56798c22c9f3226a4f1af",
-          "change": "8808d113a3217e3e1ec2f8844dfb35d867af737d",
-          "commit": "7ea63bf75166b0cc3be173e6a9484ead1c074e64",
-          "tree": "6c739b7d10656d02f182111ac432dd9964c9b34a"
+          "change": "118b3cd5d9adf5c3a3c0c96ecd982e75a57bb23c",
+          "commit": "f04d1a23253cb716b6f4ed0cfb71cbe0db566391",
+          "tree": "0d4a28567a3a385ed1650f6a01c300e4a7b67d8b"
         }
       },
       "status": "done"
