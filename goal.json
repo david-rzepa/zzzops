@@ -35,6 +35,87 @@
       },
       "reason": "new",
       "status": "done"
+    },
+    "review_design": {
+      "attempt": 1,
+      "correction_runs": 1,
+      "findings": [
+        {
+          "id": "review_design:1:1",
+          "impact": "A parent-only retry could refreeze after an owned test mutation or mapping substitution hidden by a later parent pin, accepting history that current capture rejects and violating the spec's fail-closed history/mapping protection.",
+          "lens": "truth",
+          "material": true,
+          "note": null,
+          "response": null,
+          "rounds": 1,
+          "status": "open",
+          "target": "design",
+          "target_attempt": 1,
+          "target_fp": "v1:sha256:dc508038b8b3b935b03eb479534bcdeb47d4892c5a9a66010acec0de886af96e",
+          "text": "Step 1 incorrectly claims existing verify(..., lease.work, prior_child_scope) verifies all intervening implementation history. verify() checks only the supplied parent mapping/pin and child commits reachable from that final target. Real-Git counterexample: accepted child A; intermediate parent P1 pins descendant B changing an owned helper; final parent P2 pins a different descendant C of A containing runtime changes only. verify(P2) passes, while existing capture rejects B-to-C as non-descendant history. Resetting discovery to P2 would discard that protection. Require verification of every relevant historical parent state/transition, including mapping and pinned child history/owned entries, before advancing the boundary; establish the prior accepted position from existing evidence and fail closed if ambiguous. Keep gap paths out of new candidates. Add real-Git negative cases for this unpinned mutation and a transient mapping edit restored before lease.work. Reproduction: /tmp/zzzops-g1053-review-design/verify_gap.py; unchanged source d6dc3cabda1b289023c56798c22c9f3226a4f1af.",
+          "upheld": false
+        }
+      ],
+      "finished_at": "2026-12-07T16:37:17Z",
+      "fp_parts": {
+        "def": "v1:sha256:22282a4dbcb4b22e465a59c98b742f7529b2e83adf029b4f360d3550d4346ac7",
+        "inputs": {
+          "doc": "v1:blob:8a18261e2cf8cafb7dd33d9bb110a43b547f8ae5",
+          "spec": "v1:sha256:9731219751630b0db8fb940bfb29039e5ffd2d8e4cf1b4ef14dea62ccf29f962"
+        },
+        "lenses": [
+          "intent",
+          "simplicity",
+          "truth",
+          "adversary",
+          "concurrency",
+          "rollout",
+          "experience"
+        ],
+        "policy": {
+          "intent": {
+            "not": [
+              "A general project-management suite.",
+              "A ceremony framework: every mechanism must prevent a real failure worth its cost.",
+              "A second source of truth beside Git.",
+              "An engine that invents human decisions or acts without authority.",
+              "A deploy, CI or release-publishing tool: its release support is a branching strategy.",
+              "Inherently opinionated: it ships an opinionated default graph, but every opinion (graph, lenses, prompts, policy) can be customised by the project."
+            ],
+            "principles": [
+              "Git is the store; state is visible and repairable by hand.",
+              "A small engine; the graph, prompts and policy belong to the project.",
+              "Human authority is explicit: approvals may be delegated, but decisions with big consequences go to the owner, batched.",
+              "Reviews are independent, and a finding must matter.",
+              "Guard against drift at both levels: from what a goal asked for, and from the project's original intent. A goal that departs from the project's intent is flagged when it is added, and the owner either changes the goal or amends the intent.",
+              "Prefer deleting to adding; keep prompts distilled."
+            ],
+            "purpose": "Let coding agents carry long-running repository work through durable, reviewable goals, so a developer can stop supervising without losing progress, priorities or control.",
+            "serves": "Developers who delegate project work to coding agents, and the agents doing it."
+          }
+        },
+        "subject": "v1:sha256:dc508038b8b3b935b03eb479534bcdeb47d4892c5a9a66010acec0de886af96e"
+      },
+      "holder": "codex:poker-duel-20261207/zzzops1053-design-review-1",
+      "input_fp": "v1:sha256:66d98e5f8b2cbbc004b2e23659c721da96993298a236fe0986a42569f72894be",
+      "ok": true,
+      "output": {
+        "decision": "changes_requested",
+        "report": {
+          "blob": "6f07658800e56c013b410c2e02292923f7b460f6",
+          "commit": "608ff1440ffe978468103b41c8c1212e0f3b8022",
+          "path": ".zzzops/reviews/1053/review_design.md"
+        },
+        "summary": "Verify intermediate parent pins and mappings before advancing an owned child boundary; final-pin verification alone loses existing fail-closed history checks."
+      },
+      "reason": "new",
+      "reviewed": {
+        "doc": {
+          "blob": "8a18261e2cf8cafb7dd33d9bb110a43b547f8ae5",
+          "commit": "fc58880e0a02e31821e72bc65dcbf0184d4d3feb"
+        }
+      },
+      "status": "done"
     }
   },
   "release": 1,
