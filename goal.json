@@ -380,38 +380,38 @@
       "status": "done"
     },
     "review_tests": {
-      "attempt": 1,
+      "attempt": 2,
       "correction_runs": 0,
       "findings": [],
-      "finished_at": "2026-12-07T17:15:20Z",
+      "finished_at": "2026-12-07T17:57:01Z",
       "fp_parts": {
         "def": "v1:sha256:fe95ae09ee0f9f1ad2643ac35155602b64707df47cf83a8c3a08e9c722b0384c",
         "inputs": {
           "doc": "v1:blob:a31589fae6ecdb8da14b919831afa5c8e72b991d",
-          "tests": "v1:sha256:a1906b96e04fcff51355ff1ecd5945f5fe734270913c21202708de1a4ff112c2"
+          "tests": "v1:sha256:4b8d3a50dc3e8684e6a648311ef591c0eca9f45512320d72d4664d804dd87113"
         },
         "policy": {},
-        "subject": "v1:sha256:a56bf8629bd3b155c7ba2fd7fa15bbc4adfb5224fb55f004ee9e872b9068fb89"
+        "subject": "v1:sha256:c8a33e6eed9fea7ebaa2f255de1603a243701785d005fe7243babcd6aa359691"
       },
-      "holder": "codex:poker-duel-20261207/zzzops1053-test-review-1",
-      "input_fp": "v1:sha256:514c1c7f1b321a32f0d93888ef58829245a329eb8be8522404f259db174065f9",
+      "holder": "codex:poker-duel-20261207/zzzops1053-test-review-2",
+      "input_fp": "v1:sha256:4f46244424e2d6fdbdc56d65279a4266dcebe29867732387e3d54104fb1e9f09",
       "ok": true,
       "output": {
         "decision": "approved",
         "report": {
-          "blob": "d66e6f018b2544d231b541a88f92240bb8edc5c2",
-          "commit": "99d1c0c35865c37d42f618d50e2b12fa2924fe71",
+          "blob": "c7ca39ebeda90c2c4aa225e1e9505019abb09b5f",
+          "commit": "48770425fc8241625988f843b481921a96939420",
           "path": ".zzzops/reviews/1053/review_tests.md"
         },
-        "summary": "Approved: real-Git CLI tests enforce exact retained ownership, current-attempt candidate boundaries, legacy gitlink protection and historical gap refusals; measured red-first evidence is honest."
+        "summary": "Approved: both new real-Git regressions enforce successful stale-output compatibility retries with exact retained child ownership; existing eleven cases are unchanged and measured red evidence matches the reported bug."
       },
-      "reason": "new",
+      "reason": "stale",
       "reviewed": {
         "tests": {
           "base": "d6dc3cabda1b289023c56798c22c9f3226a4f1af",
-          "change": "b79a8a2ccba610c7585bb1459157ab8be95daf45",
-          "commit": "d834ff389890ac9a7c3dab418760c2a0968b417c",
-          "tree": "70f0987a902600b54e14ed3527e098654936b6f5"
+          "change": "25a71a76cf4165518ac8dc3f46e17b53e1375519",
+          "commit": "5c2e79942eb06c7f6dcad58727818db4ec7c29d4",
+          "tree": "cd5b5a36e7a290700ca2baeba18487762ebe4f38"
         }
       },
       "status": "done"
