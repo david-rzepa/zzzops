@@ -178,33 +178,28 @@
       "status": "done"
     },
     "filter_impl": {
-      "attempt": 1,
+      "attempt": 2,
       "correction_runs": 0,
       "findings": [],
-      "finished_at": "2026-12-07T17:53:30Z",
+      "finished_at": "2026-12-07T18:22:57Z",
       "fp_parts": {
-        "candidates": [
-          [
-            "review_impl:1:1",
-            true
-          ]
-        ],
+        "candidates": [],
         "def": "v1:sha256:5fab78ee7a74554d9897b964ee764247bd55068d6c3b2a64932fad9704979c4b",
         "inputs": {
-          "code": "v1:sha256:5a71d07fdfbbb9b8b31f8cacdc02d29c1c1555bab6e7102430e62cb46a8d3de2",
+          "code": "v1:sha256:da690f22ffe36327f673e9b4e885bfa9f27b1a8d491d8280646d511b3b8bd681",
           "doc": "v1:blob:a31589fae6ecdb8da14b919831afa5c8e72b991d",
-          "review": "v1:sha256:110189416703309eee79bc3363595543e965b6b5aaa2a8ce239f0738540fe00d"
+          "review": "v1:sha256:577536bdffb5deeae1e0843da6f9808a0b70acc6d00f885cc256c87112ab555e"
         },
         "policy": {}
       },
-      "holder": "codex:poker-duel-20261207/zzzops1053-filter-impl-1",
-      "input_fp": "v1:sha256:094353a56243fcc617d32354474e24c8ed3e641d949f24bebdd9ba48bca46ff6",
+      "holder": "codex:poker-duel-20261207/zzzops1053-filter-impl-2",
+      "input_fp": "v1:sha256:089589027a1ca7ca2b290d24eb796fa9203a0d68f95ac72ae83a4a26a76904c4",
       "ok": true,
       "output": {
-        "summary": "The correctness review identified one material compatibility regression: a retained older output checkpoint can be mistaken for the position of newer saved child evidence, blocking valid child-only retries or a subsequent no-op after checkpoint reuse. This reopens implementation; there are no non-material notes.",
+        "summary": "The independent reviewer approved the correction and resolved the prior material finding. A mismatched retained checkpoint now falls back to the conservative saved-vector history, while whole-gitlink checks precede trimming and the complete owned-child verification remains in place. Both compatibility reproductions pass. No findings or notes remain.",
         "verdicts": {}
       },
-      "reason": "new",
+      "reason": "stale",
       "status": "done"
     },
     "implement": {
