@@ -596,6 +596,57 @@ class SubmoduleTestPreservation(unittest.TestCase):
             self.assertEqual(original['frozen'], record['frozen'])
             self.assertEqual({}, record['child_scope']['children'])
 
+    def test_refreeze_blocked_findings_retains_newer_child_evidence_than_last_output(self):
+        policy = copy.deepcopy(self.w.policy)
+        if 'blocked_findings' not in policy['settings']['engine']['requires']:
+            policy['settings']['engine']['requires'].append('blocked_findings')
+        self.w.push_dev({'.zzzops/POLICY.json': json.dumps(policy)}, 'chore: retain blocked findings')
+        self.accepted_tests()
+        original = self.refreeze_record()
+        owned = original['child_scope']['children']['Packages/example']
+        card, _ = self.refreeze_retry()
+        captured = self.child.commit({'Tests/transient.py': 'assert True\n'}, 'test: temporary child coverage')
+        self.parent.commit({}, 'test: capture temporary child pointer')
+        self.writer.submit(self.g, 'test_design', card,
+                           blocked={'waiting_for': 'agent', 'instructions': 'Finish child test revision'})
+        blocked = self.refreeze_record()
+        self.assertEqual(original['output']['tests']['commit'], blocked['last_output']['tests']['commit'])
+        self.assertFalse(blocked.get('pending_segments'))
+        saved = blocked['child_scope']['children']['Packages/example']
+        self.assertEqual(captured, saved['accepted'])
+        self.assertNotEqual(owned['accepted'], saved['accepted'])
+        self.assertEqual(set(owned['entries']) | {'Tests/transient.py'}, set(saved['entries']))
+        card = self.writer.start(self.g, 'test_design')
+        final = self.child.commit({'Tests/transient.py': None}, 'test: remove temporary child coverage')
+        self.parent.commit({}, 'test: complete child revision')
+        self.writer.submit(self.g, 'test_design', card, {'commands': ['true'], 'responses': {
+            c['id']: 'fixed: completed child revision' for c in card.get('corrections', [])}})
+        child = self.refreeze_record()['child_scope']['children']['Packages/example']
+        self.assertEqual(saved['baseline'], child['baseline'])
+        self.assertEqual(final, child['accepted'])
+        self.assertEqual(set(saved['entries']), set(child['entries']))
+        self.assertIsNone(child['entries']['Tests/transient.py'])
+        for path, entry in owned['entries'].items():
+            self.assertEqual(entry, child['entries'][path])
+
+    def test_refreeze_older_owned_child_checkpoint_remains_consumable_by_next_noop(self):
+        self.accepted_tests()
+        original = self.refreeze_record()
+        owned = original['child_scope']['children']['Packages/example']
+        self.implementation_runtime_advance()
+        runtime_pin = self.child.git('rev-parse', 'HEAD')
+        for selected in (None, original['output']['tests']['commit'], None):
+            card, output = self.refreeze_retry(selected)
+            self.writer.submit(self.g, 'test_design', card, output)
+            record = self.refreeze_record()
+            child = record['child_scope']['children']['Packages/example']
+            self.assertEqual('done', record['status'])
+            self.assertEqual(owned['baseline'], child['baseline'])
+            self.assertEqual(runtime_pin, child['accepted'])
+            self.assertEqual(owned['entries'], child['entries'])
+            if selected:
+                self.assertEqual(selected, record['output']['tests']['commit'])
+
     def test_refreeze_first_child_tests_after_migration_capture_only_current_attempt(self):
         original, _ = self.parent_tests_then_package_migration()
         card, output = self.refreeze_retry()
