@@ -126,7 +126,7 @@
       "status": "done"
     },
     "review_design": {
-      "attempt": 1,
+      "attempt": 2,
       "correction_runs": 1,
       "findings": [
         {
@@ -137,7 +137,7 @@
           "note": null,
           "response": null,
           "rounds": 1,
-          "status": "open",
+          "status": "resolved",
           "target": "design",
           "target_attempt": 1,
           "target_fp": "v1:sha256:dc508038b8b3b935b03eb479534bcdeb47d4892c5a9a66010acec0de886af96e",
@@ -145,11 +145,11 @@
           "upheld": false
         }
       ],
-      "finished_at": "2026-12-07T16:37:17Z",
+      "finished_at": "2026-12-07T16:41:51Z",
       "fp_parts": {
         "def": "v1:sha256:22282a4dbcb4b22e465a59c98b742f7529b2e83adf029b4f360d3550d4346ac7",
         "inputs": {
-          "doc": "v1:blob:8a18261e2cf8cafb7dd33d9bb110a43b547f8ae5",
+          "doc": "v1:blob:a31589fae6ecdb8da14b919831afa5c8e72b991d",
           "spec": "v1:sha256:9731219751630b0db8fb940bfb29039e5ffd2d8e4cf1b4ef14dea62ccf29f962"
         },
         "lenses": [
@@ -183,25 +183,25 @@
             "serves": "Developers who delegate project work to coding agents, and the agents doing it."
           }
         },
-        "subject": "v1:sha256:dc508038b8b3b935b03eb479534bcdeb47d4892c5a9a66010acec0de886af96e"
+        "subject": "v1:sha256:e5bcac77803b810c7d16b24ee6c06709648e56ec0db44dc3dd29adfe4064d54b"
       },
-      "holder": "codex:poker-duel-20261207/zzzops1053-design-review-1",
-      "input_fp": "v1:sha256:66d98e5f8b2cbbc004b2e23659c721da96993298a236fe0986a42569f72894be",
+      "holder": "codex:poker-duel-20261207/zzzops1053-design-review-2",
+      "input_fp": "v1:sha256:4be448b8119d0b6862358a3ab294f074c2448adf8c4c5630cd0121aba81906b0",
       "ok": true,
       "output": {
-        "decision": "changes_requested",
+        "decision": "approved",
         "report": {
-          "blob": "6f07658800e56c013b410c2e02292923f7b460f6",
-          "commit": "608ff1440ffe978468103b41c8c1212e0f3b8022",
+          "blob": "395a7c3c7f7022128716d7202942747ccae3312a",
+          "commit": "3f7b6f35058bdfc7fd772a51d5a250d27205e85f",
           "path": ".zzzops/reviews/1053/review_design.md"
         },
-        "summary": "Verify intermediate parent pins and mappings before advancing an owned child boundary; final-pin verification alone loses existing fail-closed history checks."
+        "summary": "Approved: authenticated complete parent-state verification and consecutive child-pin checks close the historical mutation/mapping gap while keeping candidate discovery scoped to the current producer."
       },
-      "reason": "new",
+      "reason": "stale",
       "reviewed": {
         "doc": {
-          "blob": "8a18261e2cf8cafb7dd33d9bb110a43b547f8ae5",
-          "commit": "fc58880e0a02e31821e72bc65dcbf0184d4d3feb"
+          "blob": "a31589fae6ecdb8da14b919831afa5c8e72b991d",
+          "commit": "824730df18000a3ded27f0b2a2e48537358fdd97"
         }
       },
       "status": "done"
