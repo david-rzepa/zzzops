@@ -420,15 +420,15 @@
       "status": "done"
     },
     "run_tests": {
-      "attempt": 2,
+      "attempt": 3,
       "correction_runs": 0,
       "findings": [],
-      "finished_at": "2026-12-07T17:40:38Z",
+      "finished_at": "2026-12-07T18:01:03Z",
       "fp_parts": {
         "def": "v1:sha256:def927cb81b82bf3b076ecd841fe451396715db71445477cd2a999786666b4ca",
         "inputs": {
-          "code": "v1:sha256:153a2bbba3045ba32ed76764475c587f97633fab4b4a7828526820644dedd63a",
-          "commands": "v1:sha256:3c21ef86d660aca1ff26caf7a6afdbb4dd59482961a4fab1e4ffee98714722ff"
+          "code": "v1:sha256:c41c480378b28a7b7d2936abdba7a910b9b78bb5115f07bbbdded9e2086f86a6",
+          "commands": "v1:sha256:ba01e19c8606a698cd0c68a6fa617e43c4ba419b4d5eb59c4e3360bb20b45170"
         },
         "policy": {
           "verification": {
@@ -446,38 +446,35 @@
           ]
         }
       },
-      "holder": "codex:poker-duel-20261207/zzzops1053-canonical-retry",
-      "input_fp": "v1:sha256:05c8b3a34a4a5754d7191740aa6bd4d752677c15e8f7e5b8270439981ce33b0c",
+      "holder": "codex:poker-duel-20261207/zzzops1053-canonical-compat",
+      "input_fp": "v1:sha256:01e45569c16b93133ff386a1fb52f7e6e21ef69296c2081e2fbb99b034da911d",
       "ok": true,
       "output": {
-        "responses": {
-          "run_tests:reopen:1": "fixed: re-run by checks.run"
-        },
         "result": {
           "details": [
             {
-              "cmd": "python3 -B -m unittest discover -s .agents -p test_engine_scaffold_routes.py -k refreeze -v",
+              "cmd": "PYTHONPATH=.agents python3 -B -m unittest -v test_engine_scaffold_routes.SubmoduleTestPreservation.test_refreeze_blocked_findings_retains_newer_child_evidence_than_last_output",
               "exit": 0,
-              "milliseconds": 45923,
-              "seconds": 45,
+              "milliseconds": 5647,
+              "seconds": 5,
               "source": "goal",
-              "tail": "letions_and_rename_entries (test_engine_scaffold_routes.SubmoduleTestPreservation.test_refreeze_retains_accepted_child_deletions_and_rename_entries) ... ok\n\n----------------------------------------------------------------------\nRan 11 tests in 45.758s\n\nOK\n"
+              "tail": "test_refreeze_blocked_findings_retains_newer_child_evidence_than_last_output (test_engine_scaffold_routes.SubmoduleTestPreservation.test_refreeze_blocked_findings_retains_newer_child_evidence_than_last_output) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 5.482s\n\nOK\n"
             },
             {
-              "cmd": "PYTHONPATH=.agents python3 -B -m unittest -v test_engine_scaffold_capability test_engine_scaffold_routes.SubmoduleTestPreservation.test_implementation_pointer_advances_with_accepted_child_tests_unchanged test_engine_scaffold_routes.SubmoduleTestPreservation.test_implementation_cannot_change_only_child_helper test_engine_scaffold_routes.SubmoduleTestPreservation.test_implementation_cannot_delete_accepted_child_test test_engine_scaffold_routes.SubmoduleTestPreservation.test_implementation_cannot_rename_accepted_child_helper test_engine_scaffold_routes.SubmoduleTestPreservation.test_implementation_cannot_delete_accepted_child_helper test_engine_scaffold_routes.SubmoduleTestPreservation.test_implementation_cannot_change_a_newly_accepted_config test_engine_scaffold_routes.SubmoduleTestPreservation.test_earlier_child_test_stays_protected_after_noop_test_retry test_engine_scaffold_routes.SubmoduleTestPreservation.test_missing_child_object_database_fails_closed_with_provenance_diagnostic test_engine_scaffold_routes.SubmoduleTestPreservation.test_blocked_retry_preserves_child_path_even_after_it_is_restored_absent test_engine_scaffold_routes.SubmoduleTestPreservation.test_child_pointer_rewrite_to_an_ancestor_fails_closed test_engine_scaffold_routes.SubmoduleTestPreservation.test_mismatched_child_repository_mapping_fails_closed test_engine_scaffold_routes.SubmoduleTestPreservation.test_base_sync_preserves_child_tests_and_allows_implementation_advance test_engine_scaffold_routes.SubmoduleTestPreservation.test_final_integration_tree_contains_verified_child_implementation_pointer test_engine_scaffold_routes.SubmoduleTestPreservation.test_accepted_deletion_stays_absent_after_valid_child_implementation test_engine_scaffold_routes.SubmoduleTestPreservation.test_accepted_rename_old_path_stays_absent_after_valid_child_implementation test_engine_scaffold_routes.SubmoduleTestPreservation.test_accepted_rename_new_path_stays_unchanged_after_valid_child_implementation test_engine_scaffold_routes.SubmoduleTestPreservation.test_non_descendant_identical_child_tree_is_not_accepted_as_implementation",
+              "cmd": "PYTHONPATH=.agents python3 -B -m unittest -v test_engine_scaffold_routes.SubmoduleTestPreservation.test_refreeze_older_owned_child_checkpoint_remains_consumable_by_next_noop",
               "exit": 0,
-              "milliseconds": 40366,
-              "seconds": 40,
+              "milliseconds": 6434,
+              "seconds": 6,
               "source": "goal",
-              "tail": "ew_path_stays_unchanged_after_valid_child_implementation (test_engine_scaffold_routes.SubmoduleTestPreservation.test_accepted_rename_new_path_stays_unchanged_after_valid_child_implementation) ... ok\ntest_non_descendant_identical_child_tree_is_not_accepted_as_implementation (test_engine_scaffold_routes.SubmoduleTestPreservation.test_non_descendant_identical_child_tree_is_not_accepted_as_implementation) ... ok\n\n----------------------------------------------------------------------\nRan 19 tests in 40.208s\n\nOK\n"
+              "tail": "test_refreeze_older_owned_child_checkpoint_remains_consumable_by_next_noop (test_engine_scaffold_routes.SubmoduleTestPreservation.test_refreeze_older_owned_child_checkpoint_remains_consumable_by_next_noop) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 6.257s\n\nOK\n"
             },
             {
               "cmd": "python3 .github/scripts/run_product_validation.py --platform linux --local",
               "exit": 0,
-              "milliseconds": 367697,
-              "seconds": 367,
+              "milliseconds": 1072497,
+              "seconds": 1072,
               "source": "verification",
-              "tail": "96000086]], \"executed_count\": 1267, \"completed_count\": 1267, \"worker_seconds\": [316.60146548600005, 344.50169494199963, 324.9794139859996, 360.3987263629997, 328.14304492999963, 325.441679732, 334.461137538, 339.6866106089992, 347.3170201060002, 367.5274266719998, 361.64619050999954, 345.33127279700057, 345.8440690889993, 341.33085324500007, 316.061715672, 309.993109129, 318.4217547240005, 347.88906101000066, 292.2636150670005, 352.155860717], \"failures\": 0, \"errors\": 0, \"failure_ids\": [], \"error_ids\": []}\n"
+              "tail": ".............................................................................................................................................\n...........\n...................................................................................................................................................................................................................................................................................................................\nZzzOps legacy cleanup preview\nTarget: /tmp/tmpc_45dqsd\nFiles to remove: 0; ignore files to update: 1.\n- remove ZzzOps-owned marker block from .gitignore\nDry run only. Re-run with --apply after reviewing this exact preview.\n.......s\n......................................................................................................................................................................................................................................................................................................................\n{\"status\": \"success\", \"inventory_count\": 1269, \"inventory_sha256\": \"4cfe54367ca66afcc9d01889a7c914a3a5ca1b949fb7bf4721c25f581773b92a\", \"workers\": 4, \"wall_seconds\": 1072.3445649189998, \"aggregate_test_seconds\": 4024.7672915839867, \"slowest_tests\": [[\"test_engine_branching.SyncTests.test_dev_moving_under_an_open_sync_pr\", 99.02766052400057], [\"test_engine_branching.StackingTests.test_dev_goal_on_a_release_goal_waits_for_the_sync_then_restacks_onto_dev\", 87.81733605000045], [\"test_engine_branching.SyncTests.test_release_commit_schedules_a_merge_pr_into_dev\", 75.80569188800018], [\"test_engine_branching.HotfixTests.test_finish_reaches_production_dev_and_the_open_release_branch_by_the_recorded_tip\", 68.277860143], [\"test_engine_branching.RequiredChecksTests.test_checks_are_enforced_on_a_release_branch_pr\", 65.26931664099993]], \"executed_count\": 1269, \"completed_count\": 1269, \"worker_seconds\": [1041.894247882, 1003.3147045220003, 1072.1607350449995, 1014.8819837150004], \"failures\": 0, \"errors\": 0, \"failure_ids\": [], \"error_ids\": []}\n"
             }
           ],
           "passed": true,
@@ -495,8 +492,7 @@
               },
               "status": "unavailable",
               "verification": {
-                "caveat": "informational; machine load and concurrent goal-command workload may differ",
-                "delta_ms": 65248,
+                "reason": "changed_commands_or_allocation",
                 "source": {
                   "finished_at": "2026-11-19T06:06:50Z",
                   "goal": 1050,
@@ -506,32 +502,30 @@
                   "target": "dev",
                   "tree": "cec7a9e255d742af17652bb89c4a4adf97da0bba"
                 },
-                "status": "available",
-                "verification_ms": 302449,
-                "verification_plan_sha256": "92aebafa37cd4593016f4ae36266758d6462971d4b3f8d20cd6bfd73c14c2bc1"
+                "status": "unavailable"
               }
             },
-            "cpu_budget": 20,
+            "cpu_budget": 4,
             "environment": {
               "cpus": 20,
               "platform": "linux",
               "python": "3.14"
             },
-            "goal_ms": 86289,
+            "goal_ms": 12081,
             "parallel_commands": false,
-            "plan_sha256": "3ead26c9aeb004bdd71af720758ba03400d99d56576a695de529f5c17b706c30",
-            "total_ms": 453988,
-            "verification_ms": 367697,
-            "verification_plan_sha256": "92aebafa37cd4593016f4ae36266758d6462971d4b3f8d20cd6bfd73c14c2bc1",
+            "plan_sha256": "beccff774a60721595d46f960f4035bd4a69a7f9a3dcef7127e9e7e6fb4e9af7",
+            "total_ms": 1084579,
+            "verification_ms": 1072497,
+            "verification_plan_sha256": "eb7f1bed3a30936abbcea84776e3120ca73719179dc7eefe343ec8ade61a01ab",
             "workers": {
-              "goal": 20,
-              "verification": 20
+              "goal": 4,
+              "verification": 4
             }
           },
-          "tree": "6c739b7d10656d02f182111ac432dd9964c9b34a"
+          "tree": "0d4a28567a3a385ed1650f6a01c300e4a7b67d8b"
         }
       },
-      "reason": "reopened",
+      "reason": "stale",
       "status": "done"
     },
     "test_design": {
