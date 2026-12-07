@@ -59,6 +59,40 @@
       },
       "status": "done"
     },
+    "approve_design": {
+      "attempt": 1,
+      "correction_runs": 0,
+      "findings": [],
+      "finished_at": "2026-12-07T17:07:34Z",
+      "fp_parts": {
+        "def": "v1:sha256:d04fc5094a85157b7e25b3020caaee316324161c59b30d25d4aabb2e5c24f0ed",
+        "inputs": {
+          "doc": "v1:blob:a31589fae6ecdb8da14b919831afa5c8e72b991d",
+          "filter": "v1:sha256:0cf2cb814646476d03cdf38a8bad85b83c8770cce2569053b1bd1cbee41ef655",
+          "summary": "v1:sha256:b06424d436e62183587701521a755b258dfa3ce952be890871d0b67c23da8f50"
+        },
+        "policy": {},
+        "subject": "v1:sha256:e5bcac77803b810c7d16b24ee6c06709648e56ec0db44dc3dd29adfe4064d54b"
+      },
+      "holder": "human",
+      "input_fp": "v1:sha256:84a84585314f6c88f73a05e46d992954533c185b75725cff008b98134826b6f6",
+      "ok": true,
+      "output": {
+        "decided_at": "2026-12-07T17:07:34Z",
+        "decided_by": "Dave",
+        "decision": "approved",
+        "quote": "Approve G1053 design",
+        "summary": "Approve reviewed G1053 attempt-boundary fix with complete verification of prior protected history, current-attempt-only child discovery, real Git regressions and unchanged Poker Duel retry through the tested source CLI; no policy/schema/cache/release change."
+      },
+      "reason": "new",
+      "reviewed": {
+        "doc": {
+          "blob": "a31589fae6ecdb8da14b919831afa5c8e72b991d",
+          "commit": "824730df18000a3ded27f0b2a2e48537358fdd97"
+        }
+      },
+      "status": "done"
+    },
     "design": {
       "attempt": 2,
       "correction_runs": 0,
