@@ -93,6 +93,40 @@
       },
       "status": "done"
     },
+    "approve_merge": {
+      "attempt": 1,
+      "correction_runs": 0,
+      "findings": [],
+      "finished_at": "2026-12-07T19:32:32Z",
+      "fp_parts": {
+        "def": "v1:sha256:a2d3367f8c6fe8d79f2275e7ae90c04deb746148accdf26f5bfd54ee7ecb28e3",
+        "inputs": {
+          "code": "v1:sha256:da690f22ffe36327f673e9b4e885bfa9f27b1a8d491d8280646d511b3b8bd681"
+        },
+        "policy": {},
+        "subject": "v1:sha256:341e3077745a9bf86f3b078dd3ea7a48e850b31d4cbf5cc9491d561ddbc654e6"
+      },
+      "holder": "human",
+      "input_fp": "v1:sha256:c1aa5835668c0f0b586ea602f9c17446783c48659471ebb1d6a2c1d55fd9fff6",
+      "ok": true,
+      "output": {
+        "decided_at": "2026-12-07T19:32:32Z",
+        "decided_by": "Dave",
+        "decision": "approved",
+        "quote": "Approve G1053 merge",
+        "summary": "Merge reviewed and verified G1053 PR #790 exact head 6ab024126da1b929f7fd2d2b0f8f607ec5623e2c into dev; no plugin publication or installed cache change."
+      },
+      "reason": "new",
+      "reviewed": {
+        "code": {
+          "base": "d6dc3cabda1b289023c56798c22c9f3226a4f1af",
+          "change": "118b3cd5d9adf5c3a3c0c96ecd982e75a57bb23c",
+          "commit": "f04d1a23253cb716b6f4ed0cfb71cbe0db566391",
+          "tree": "0d4a28567a3a385ed1650f6a01c300e4a7b67d8b"
+        }
+      },
+      "status": "done"
+    },
     "base": {
       "attempt": 1,
       "correction_runs": 0,
