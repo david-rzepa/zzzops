@@ -235,23 +235,10 @@
       "status": "done"
     },
     "integrate": {
-      "attempt": 3,
-      "blocked": {
-        "category": "external",
-        "op_state": {
-          "head": "6ab024126da1b929f7fd2d2b0f8f607ec5623e2c",
-          "pending_since": 1796667926,
-          "polls": 2,
-          "rerun_head": null
-        },
-        "reason": "required checks pending: dev-required-tests (mergeable: MERGEABLE/BLOCKED)",
-        "repeats": 2,
-        "retry_after": "2026-12-07T18:40:34Z",
-        "waiting_for": "time"
-      },
+      "attempt": 4,
       "correction_runs": 0,
       "findings": [],
-      "finished_at": "2026-12-07T18:30:34Z",
+      "finished_at": "2026-12-07T18:45:43Z",
       "fp_parts": {
         "def": "v1:sha256:e2bc5ba4bab5ee48b60bbac872aa8787c8183b9bea68e99a6cafbe25d67d00a5",
         "inputs": {
@@ -264,12 +251,30 @@
           ]
         }
       },
-      "holder": "codex:poker-duel-20261207/zzzops1053-integrate-ci",
+      "holder": "codex:poker-duel-20261207/zzzops1053-integrate-green",
       "input_fp": "v1:sha256:06ca9773ceb124b2eb999eda0ce5aa65b06b195de4d79e0a88960d3a7fdc4ee2",
-      "ok": false,
-      "output": null,
+      "ok": true,
+      "output": {
+        "ci": {
+          "failed": [],
+          "passed": [
+            "dev-required-tests"
+          ],
+          "required": [
+            "dev-required-tests"
+          ],
+          "stacked": false
+        },
+        "pr": {
+          "base": "dev",
+          "head": "6ab024126da1b929f7fd2d2b0f8f607ec5623e2c",
+          "number": 790,
+          "tree": "0d4a28567a3a385ed1650f6a01c300e4a7b67d8b",
+          "url": "https://github.com/david-rzepa/zzzops/pull/790"
+        }
+      },
       "reason": "retry",
-      "status": "blocked"
+      "status": "done"
     },
     "review_design": {
       "attempt": 2,
